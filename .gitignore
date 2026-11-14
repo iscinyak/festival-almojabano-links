@@ -1,0 +1,4 @@
+# Archivos de diseño y configuración local: no forman parte de la web
+*.ai
+festival-almojabano-guia-de-estilo.svg
+.claude/

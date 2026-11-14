@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Festival del Almojábano · Enlaces</title>
+<meta name="description" content="Festival Folclórico Internacional CIOFF. Dolega, Chiriquí, Panamá. Del 20 al 24 de enero de 2027: programa, concursos, fotos y más.">
+<meta name="theme-color" content="#ffb000">
+<meta property="og:title" content="Festival del Almojábano 2027">
+<meta property="og:description" content="Programa, concursos, fotos y redes del festival. Dolega, Chiriquí, Panamá.">
+<meta property="og:type" content="website">
+<link rel="icon" href="https://www.festivaldelalmojabano.com/web/image/327-110a257a/festival-favicon.svg">
+<link rel="apple-touch-icon" href="https://www.festivaldelalmojabano.com/web/image/308-44976948/festival-apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Rubik+Spray+Paint&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #ffb000;
+    --sun: #ffc21a;
+    --orange: #f07a1a;
+    --coral: #e8545e;
+    --purple: #9e328a;
+    --violet: #6d3fa0;
+    --night: #17141c;
+    --ink: #1d1020;
+    --cream: #fff4d6;
+    --f-display: "Rubik Spray Paint", "Arial Black", Impact, sans-serif;
+    --f-text: "Figtree", "Segoe UI", Helvetica, Arial, sans-serif;
+    --ease-out: cubic-bezier(.23, 1, .32, 1);
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font: 500 1.0625rem/1.45 var(--f-text);
+    color: var(--ink);
+    background: var(--purple);
+  }
+  .wrap {
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow: hidden;
+    overflow: clip;
+    background:
+      linear-gradient(180deg,
+        var(--gold) 0%,
+        var(--sun) 30%,
+        var(--gold) 46%,
+        var(--orange) 66%,
+        var(--coral) 84%,
+        var(--purple) 100%);
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+
+  .page {
+    position: relative;
+    width: min(100%, 560px);
+    margin: 0 auto;
+    padding:
+      max(20px, env(safe-area-inset-top))
+      max(20px, env(safe-area-inset-right))
+      max(28px, env(safe-area-inset-bottom))
+      max(20px, env(safe-area-inset-left));
+  }
+
+  /* Fecha y lugar, como en la cabecera de la web */
+  .meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 0;
+    font: 400 clamp(.8rem, 3.4vw, 1rem)/1.15 var(--f-display);
+    text-transform: uppercase;
+    position: relative;
+    z-index: 2;
+  }
+  .meta span:last-child { text-align: right; }
+
+  .logo {
+    width: min(100%, 440px);
+    margin: clamp(18px, 6vw, 34px) auto 0;
+    position: relative;
+    z-index: 2;
+    filter: drop-shadow(0 12px 18px rgba(120, 60, 0, .22));
+  }
+  .logo img { width: 100%; height: auto; }
+
+  .tagline {
+    margin: 18px 0 0;
+    text-align: center;
+    font: 400 clamp(1rem, 4.6vw, 1.35rem)/1.1 var(--f-display);
+    text-transform: uppercase;
+    position: relative;
+    z-index: 2;
+  }
+  .sub {
+    margin: 8px auto 0;
+    max-width: 30ch;
+    text-align: center;
+    font-weight: 600;
+    font-size: .95rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Cuenta regresiva */
+  .count {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 22px auto 0;
+    max-width: 380px;
+    position: relative;
+    z-index: 2;
+  }
+  .count div { text-align: center; }
+  .count b {
+    display: block;
+    font: 400 clamp(1.9rem, 9vw, 2.6rem)/1 var(--f-display);
+    font-variant-numeric: tabular-nums;
+  }
+  .count small {
+    display: block;
+    margin-top: 4px;
+    font-size: .72rem;
+    font-weight: 700;
+    text-transform: lowercase;
+    opacity: .75;
+  }
+
+  /* Etiqueta tipo "CARTEL 2027" */
+  .label {
+    display: flex;
+    width: fit-content;
+    margin: 30px auto 14px;
+    gap: 8px;
+    align-items: center;
+    background: var(--ink);
+    color: #fff;
+    border-radius: 999px;
+    padding: 8px 8px 8px 16px;
+    font: 400 .8rem/1 var(--f-display);
+    text-transform: uppercase;
+    position: relative;
+    z-index: 2;
+  }
+  .label b {
+    background: var(--gold);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-weight: 400;
+  }
+  .label.solo { padding: 8px 16px; }
+
+  /* Botones de enlace */
+  .links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+    position: relative;
+    z-index: 2;
+  }
+  .btn {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 12px;
+    min-height: 68px;
+    padding: 12px 14px 12px 26px;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--ink);
+    text-decoration: none;
+    box-shadow: 0 10px 22px rgba(29, 16, 32, .16);
+    transition: transform .16s var(--ease-out), box-shadow .2s var(--ease-out);
+  }
+  .btn strong {
+    display: block;
+    font: 400 1rem/1.1 var(--f-display);
+    text-transform: uppercase;
+  }
+  .btn span {
+    display: block;
+    margin-top: 4px;
+    font-size: .82rem;
+    font-weight: 600;
+    line-height: 1.25;
+    opacity: .72;
+  }
+  .btn i {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fff;
+    flex: none;
+    transition: transform .2s var(--ease-out);
+  }
+  .btn svg { width: 18px; height: 18px; }
+  .btn-ink { background: var(--ink); color: #fff; }
+  .btn-ink i { background: var(--gold); color: var(--ink); }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 16px 28px rgba(29, 16, 32, .22); }
+  .btn:hover i { transform: translateX(3px); }
+  .btn:active { transform: scale(.97); }
+  .btn:focus-visible, .social a:focus-visible, .foot a:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+  }
+
+  button.btn {
+    width: 100%;
+    border: 0;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  /* Aviso "Próximamente" */
+  .aviso {
+    width: min(calc(100% - 40px), 400px);
+    padding: 34px 26px 26px;
+    border: 0;
+    border-radius: 28px;
+    background: var(--cream);
+    color: var(--ink);
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(29, 16, 32, .45);
+    overflow: visible;
+  }
+  .aviso::backdrop {
+    background: rgba(29, 16, 32, .62);
+    backdrop-filter: blur(4px);
+  }
+  .aviso[open] { animation: pop .28s var(--ease-out); }
+  @keyframes pop {
+    from { opacity: 0; transform: scale(.92) translateY(10px); }
+  }
+  .aviso img {
+    width: 110px;
+    margin: -78px auto 6px;
+    rotate: -6deg;
+    filter: drop-shadow(0 10px 14px rgba(29, 16, 32, .25));
+  }
+  .aviso h2 {
+    margin: 0;
+    font: 400 clamp(1.7rem, 8vw, 2.2rem)/1.05 var(--f-display);
+    text-transform: uppercase;
+    color: var(--purple);
+  }
+  .aviso p {
+    margin: 10px 0 22px;
+    font-weight: 600;
+  }
+  .aviso .cerrar {
+    min-height: 52px;
+    padding: 0 30px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
+    font: 400 .95rem/1 var(--f-display);
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: transform .16s var(--ease-out);
+  }
+  .aviso .cerrar:active { transform: scale(.97); }
+
+  /* Variante del aviso de Fotos: mismo fondo claro, título azul y la flor */
+  .aviso[data-tono="fotos"] h2 { color: #0f7f8f; }
+  .aviso[data-tono="fotos"] img { width: 92px; margin-top: -84px; rotate: 8deg; }
+  .aviso[data-tono="fotos"] .cerrar:focus-visible { outline-color: #0f7f8f; }
+  .aviso .cerrar:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
+
+  .mini {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .mini .btn {
+    grid-template-columns: 1fr;
+    min-height: 56px;
+    padding: 10px 16px;
+    text-align: center;
+  }
+  .mini .btn strong { font-size: .88rem; }
+
+  /* Redes */
+  .social {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 30px 0 0;
+    padding: 0;
+    list-style: none;
+    position: relative;
+    z-index: 2;
+  }
+  .social a {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fff;
+    transition: transform .16s var(--ease-out), background-color .2s var(--ease-out);
+  }
+  .social a:hover { transform: translateY(-2px) rotate(-6deg); background: var(--night); }
+  .social svg { width: 22px; height: 22px; }
+
+  .foot {
+    margin: 26px 0 0;
+    text-align: center;
+    color: #fff;
+    font-size: .82rem;
+    font-weight: 600;
+    position: relative;
+    z-index: 2;
+  }
+  .foot a { font-weight: 800; text-underline-offset: 3px; }
+
+  /* Stickers flotantes, como en la portada */
+  .sticker {
+    position: absolute;
+    z-index: 1;
+    width: var(--w, 90px);
+    pointer-events: none;
+    filter: drop-shadow(0 10px 14px rgba(29, 16, 32, .25));
+    animation: float var(--t, 7s) ease-in-out infinite;
+    animation-delay: var(--d, 0s);
+    rotate: var(--rot, 0deg);
+  }
+  .sticker img { width: 100%; height: auto; }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  .row { position: relative; }
+  .s-flor     { --w: 40px;  top: max(8px, env(safe-area-inset-top)); left: 50%; margin: 0 0 0 -20px; --rot: 8deg; }
+  .s-tambor   { --w: 44px;  top: 2px;   left: -6px;  margin: 0; --rot: -10deg; --d: -4s; --t: 8s; }
+  .s-colibri  { --w: 84px;  top: 22px;  right: -32px; margin: 0; --rot: -8deg; --d: -2s; }
+  .s-destello { --w: 30px;  top: 22px;  right: 14px; margin: 0; --t: 5s; }
+  .s-almo     { --w: 84px;  top: 24px;  left: -22px; margin: 0; --rot: -14deg; --d: -3s; }
+  .s-sombrero { --w: 88px;  top: 26px;  right: -26px; margin: 0; --rot: 12deg; --d: -1s; --t: 9s; }
+
+  @media (min-width: 700px) {
+    .page { padding-top: 36px; padding-bottom: 48px; }
+    .s-flor     { --w: 52px; margin-left: -26px; top: 20px; }
+    .s-tambor   { left: -110px; --w: 84px; top: -20px; }
+    .s-colibri  { right: -150px; --w: 150px; top: -10px; }
+    .s-destello { right: -40px; }
+    .s-almo     { left: -130px; --w: 130px; }
+    .s-sombrero { right: -140px; --w: 140px; top: 0; }
+  }
+  @media (max-width: 359px) {
+    .mini { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sticker { animation: none; }
+    .btn, .btn i, .social a { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<main class="page">
+
+  <p class="meta"><span>20 al 24 · Enero 2027</span><span>Dolega, Chiriquí</span></p>
+
+  <figure class="sticker s-flor" aria-hidden="true"><img src="https://www.festivaldelalmojabano.com/web/image/496-ae5fb9dc/festival-stickers-flor.webp" alt=""></figure>
+
+  <h1 class="logo">
+    <img src="https://www.festivaldelalmojabano.com/web/image/334-0d83a8a4/festival-logo-centro.svg"
+         alt="Festival Folklórico Internacional del Almojábano con Queso" width="586" height="300">
+  </h1>
+
+  <p class="tagline">Panamá, tradición que une al mundo</p>
+
+  <div class="count" id="count" role="timer" aria-label="Cuenta regresiva para el festival">
+    <div><b data-u="d">—</b><small>días</small></div>
+    <div><b data-u="h">—</b><small>horas</small></div>
+    <div><b data-u="m">—</b><small>minutos</small></div>
+    <div><b data-u="s">—</b><small>segundos</small></div>
+  </div>
+
+  <div class="row">
+    <figure class="sticker s-tambor" aria-hidden="true"><img src="https://www.festivaldelalmojabano.com/web/image/498-60c6a2c5/festival-stickers-tambor.webp" alt=""></figure>
+    <figure class="sticker s-colibri" aria-hidden="true"><img src="https://www.festivaldelalmojabano.com/web/image/495-1eeb9d99/festival-stickers-colibri.webp" alt=""></figure>
+    <h2 class="label">Enlaces <b>Edición 2027</b></h2>
+  </div>
+
+  <ul class="links">
+    <li>
+      <button class="btn btn-ink" type="button" aria-haspopup="dialog" data-aviso="El programa 2027 estará disponible muy pronto." data-tono="programa" data-sticker="https://www.festivaldelalmojabano.com/web/image/495-1eeb9d99/festival-stickers-colibri.webp">
+        <div><strong>Programa 2027</strong><span>Del miércoles 20 al domingo 24 de enero</span></div>
+        <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i>
+      </button>
+    </li>
+    <li>
+      <a class="btn" href="https://www.festivaldelalmojabano.com/grupos-nacionales">
+        <div><strong>Grupos nacionales</strong><span>Postula a tu grupo para el festival</span></div>
+        <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i>
+      </a>
+    </li>
+    <li>
+      <button class="btn" type="button" aria-haspopup="dialog" data-aviso="Las fotos del festival estarán disponibles muy pronto." data-tono="fotos" data-sticker="https://www.festivaldelalmojabano.com/web/image/496-ae5fb9dc/festival-stickers-flor.webp">
+        <div><strong>Fotos</strong><span>Galería del festival</span></div>
+        <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i>
+      </button>
+    </li>
+  </ul>
+
+
+  <div class="row">
+    <figure class="sticker s-almo" aria-hidden="true"><img src="https://www.festivaldelalmojabano.com/web/image/337-d40c23c3/festival-stickers-almojabano.svg" alt=""></figure>
+    <figure class="sticker s-sombrero" aria-hidden="true"><img src="https://www.festivaldelalmojabano.com/web/image/497-588fb578/festival-stickers-sombrero.webp" alt=""></figure>
+  <ul class="social">
+    <li><a href="https://www.instagram.com/festivaldelalmojabano/" target="_blank" rel="noopener" aria-label="Instagram del festival">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".9" fill="currentColor" stroke="none"/></svg>
+    </a></li>
+    <li><a href="https://www.facebook.com/festivaldelalmojabano" target="_blank" rel="noopener" aria-label="Facebook del festival">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 21v-7.2h2.5l.4-3h-2.9V8.9c0-.9.3-1.5 1.5-1.5h1.5V4.7c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.300-3.700 3.800v2.400H8.200v3h2.500V21z"/></svg>
+    </a></li>
+    <li><a href="https://www.youtube.com/watch?v=hZLLWYUxgLQ" target="_blank" rel="noopener" aria-label="Transmisión del festival en YouTube">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.600 7.700a2.600 2.600 0 0 0-1.800-1.900C18.200 5.400 12 5.400 12 5.400s-6.200 0-7.800.4A2.600 2.600 0 0 0 2.400 7.700 27 27 0 0 0 2 12c0 1.500.1 2.900.4 4.300a2.600 2.600 0 0 0 1.800 1.900c1.600.4 7.800.4 7.800.4s6.200 0 7.800-.4a2.600 2.600 0 0 0 1.800-1.900c.3-1.400.4-2.800.4-4.300s-.1-2.900-.4-4.300zM10 15.100V8.900l5.200 3.100z"/></svg>
+    </a></li>
+  </ul>
+  </div>
+
+  <p class="foot">Web oficial: <a href="https://www.festivaldelalmojabano.com/">festivaldelalmojabano.com</a></p>
+
+</main>
+</div>
+
+<dialog class="aviso" id="aviso-programa" aria-labelledby="aviso-titulo">
+  <img src="https://www.festivaldelalmojabano.com/web/image/495-1eeb9d99/festival-stickers-colibri.webp" alt="">
+  <h2 id="aviso-titulo">Próximamente</h2>
+  <p id="aviso-texto"></p>
+  <form method="dialog"><button class="cerrar" autofocus>Entendido</button></form>
+</dialog>
+
+<script>
+  (function () {
+    var aviso = document.getElementById('aviso-programa');
+    var texto = document.getElementById('aviso-texto');
+    document.querySelectorAll('[data-aviso]').forEach(function (boton) {
+      boton.addEventListener('click', function () {
+        texto.textContent = boton.dataset.aviso;
+        aviso.dataset.tono = boton.dataset.tono;
+        aviso.querySelector('img').src = boton.dataset.sticker;
+        if (aviso.showModal) aviso.showModal(); else aviso.setAttribute('open', '');
+      });
+    });
+    // Cerrar al tocar fuera del recuadro
+    aviso.addEventListener('click', function (e) {
+      if (e.target === aviso) aviso.close();
+    });
+  })();
+</script>
+
+<script>
+  // Cuenta regresiva al miércoles 20 de enero de 2027 (hora de Panamá, UTC-5)
+  (function () {
+    var target = new Date('2027-01-20T00:00:00-05:00').getTime();
+    var box = document.getElementById('count');
+    var el = {};
+    box.querySelectorAll('[data-u]').forEach(function (b) { el[b.dataset.u] = b; });
+    function pad(n) { return String(n).padStart(2, '0'); }
+    function tick() {
+      var s = Math.floor((target - Date.now()) / 1000);
+      if (s <= 0) { box.hidden = true; clearInterval(timer); return; }
+      el.d.textContent = Math.floor(s / 86400);
+      el.h.textContent = pad(Math.floor(s % 86400 / 3600));
+      el.m.textContent = pad(Math.floor(s % 3600 / 60));
+      el.s.textContent = pad(s % 60);
+    }
+    var timer = setInterval(tick, 1000);
+    tick();
+  })();
+</script>
+</body>
+</html>
