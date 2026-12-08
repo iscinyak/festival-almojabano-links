@@ -111,6 +111,7 @@ section[hidden]{display:none}
 .btn-sos{background:var(--coral)}.btn-sos i{background:var(--ink)}
 .dir{margin:0 0 14px;padding:16px;border-radius:18px;background:#fff;font:800 1.35rem/1.25 var(--f-text);overflow-wrap:anywhere}
 .dir span{display:block;margin-bottom:4px;font:600 .85rem/1.2 var(--f-text);opacity:.7}
+.ejemplo{margin:0 0 14px;padding:10px 16px;border-radius:14px;background:var(--ink);color:#fff;text-align:center;font:400 .85rem/1.2 var(--f-display);text-transform:uppercase}
 .foot{margin:22px 0 0;text-align:center;color:#fff;font-size:.8rem;font-weight:600}
 @media (prefers-reduced-motion:reduce){.btn{transition:none}}
 """
@@ -168,7 +169,7 @@ def bloque(lang, pais, comite_tel, jefe, hotel):
     return "".join(partes)
 
 
-def pagina(pais, comite_tel):
+def pagina(pais, comite_tel, ejemplo=False):
     idiomas = pais["idiomas"]
     nombre_es = pais["nombre"]["es"]
     selector = ""
@@ -176,6 +177,7 @@ def pagina(pais, comite_tel):
         botones = "".join(f'<button type="button" data-pick="{l}" aria-pressed="false">{e(T[l]["nombre"])}</button>' for l in idiomas)
         selector = f'<div class="langs" id="langs" hidden>{botones}</div>'
     bloques = "".join(bloque(l, pais, comite_tel, pais.get("jefe", {}), pais.get("hotel", {})) for l in idiomas)
+    banner = '<p class="ejemplo">Datos de ejemplo · Sample data</p>' if ejemplo else ""
     return f"""<!doctype html>
 <html lang="{idiomas[0]}">
 <head>
@@ -193,6 +195,7 @@ def pagina(pais, comite_tel):
 </head>
 <body>
 <div class="wrap"><main class="page">
+{banner}
 <img class="logo" src="{LOGO}" alt="Festival Folklórico Internacional del Almojábano con Queso" width="586" height="300">
 <h2 class="label">{e(T["es"]["etiqueta"].format(pais=nombre_es))}</h2>
 {selector}
@@ -206,8 +209,8 @@ def pagina(pais, comite_tel):
 
 
 DEMO = {
-    "comite": "+507 6000-0000",
-    "jefe": {"nombre": "Nombre Apellido", "telefono": "+507 6111-1111"},
+    "comite": "+507 0000-0000",
+    "jefe": {"nombre": "Nombre Apellido", "telefono": "+507 0000-0001"},
     "hotel": {"nombre": "Hotel de Ejemplo", "direccion": "Calle Principal, David, Chiriquí, Panamá", "mapa": ""},
 }
 
@@ -221,8 +224,10 @@ def main():
     comite_tel = datos["comite"].get("telefono", "")
     base = datos["dominio"].rstrip("/")
     destino = demo or RAIZ
-    if demo:
+    ejemplo = bool(demo) or bool(datos.get("modo_ejemplo"))
+    if ejemplo:
         comite_tel = DEMO["comite"]
+    if demo:
         shutil.rmtree(demo, ignore_errors=True)
         demo.mkdir(parents=True)
 
@@ -234,7 +239,7 @@ def main():
         if not p.get("token"):
             p["token"] = "".join(secrets.choice("abcdefghjkmnpqrstuvwxyz23456789") for _ in range(10))
             cambiado = True
-        if demo:
+        if ejemplo:
             p = {**p, "jefe": DEMO["jefe"], "hotel": DEMO["hotel"]}
         else:
             if not comite_tel:
@@ -246,7 +251,7 @@ def main():
 
         carpeta = destino / "d" / f"{p['slug']}-{p['token']}"
         carpeta.mkdir(parents=True, exist_ok=True)
-        (carpeta / "index.html").write_text(pagina(p, comite_tel), encoding="utf-8")
+        (carpeta / "index.html").write_text(pagina(p, comite_tel, ejemplo), encoding="utf-8")
 
         url = f"{base}/d/{p['slug']}-{p['token']}/"
         qr = segno.make(url, error="m")
