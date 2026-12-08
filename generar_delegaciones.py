@@ -153,14 +153,17 @@ def bloque(lang, pais, comite_tel, jefe, hotel):
               f'<div class="card"><h1>{e(t["titulo"])}</h1><p>{e(t["texto"].format(pais=nombre))}</p>'
               f'<div class="btns">{"".join(llamadas)}</div></div>']
 
-    if hotel.get("nombre") or hotel.get("direccion"):
-        consulta = ", ".join(x for x in (hotel.get("nombre"), hotel.get("direccion")) if x)
+    if any(hotel.get(k) for k in ("titulo", "nombre", "direccion", "mapa")):
+        consulta = ", ".join(x for x in (hotel.get("titulo") or hotel.get("nombre"), hotel.get("direccion")) if x)
         mapa = hotel.get("mapa") or "https://www.google.com/maps/search/?api=1&query=" + quote(consulta)
-        dir_html = f'<div class="dir"><span>{e(t["taxi"])}</span>'
-        if hotel.get("nombre"):
-            dir_html += f'{e(hotel["nombre"])}<br>'
-        dir_html += f'{e(hotel.get("direccion", ""))}</div>'
-        partes.append(f'<div class="card"><h2>{e(t["hotel"])}</h2>{dir_html}'
+        dir_html = ""
+        if hotel.get("nombre") or hotel.get("direccion"):
+            dir_html = f'<div class="dir"><span>{e(t["taxi"])}</span>'
+            if hotel.get("nombre"):
+                dir_html += f'{e(hotel["nombre"])}<br>'
+            dir_html += f'{e(hotel.get("direccion", ""))}</div>'
+        titulo = hotel.get("titulo") or t["hotel"]
+        partes.append(f'<div class="card"><h2>{e(titulo)}</h2>{dir_html}'
                       f'<div class="btns">{boton(mapa, IC_PIN, t["mapa"])}</div></div>')
 
     partes.append(f'<div class="card"><h2>{e(t["sede"])}</h2><p>{e(t["sede_nota"])}</p>'
@@ -240,7 +243,8 @@ def main():
             p["token"] = "".join(secrets.choice("abcdefghjkmnpqrstuvwxyz23456789") for _ in range(10))
             cambiado = True
         if ejemplo:
-            p = {**p, "jefe": DEMO["jefe"], "hotel": DEMO["hotel"]}
+            p = {**p, "jefe": p["jefe"] if any(p["jefe"].values()) else DEMO["jefe"],
+                 "hotel": p["hotel"] if any(p["hotel"].values()) else DEMO["hotel"]}
         else:
             if not comite_tel:
                 avisos.append(f"{p['slug']}: falta el teléfono del comité")
