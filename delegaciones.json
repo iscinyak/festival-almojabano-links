@@ -1,0 +1,52 @@
+{
+  "dominio": "https://link.festivaldelalmojabano.com",
+  "comite": {
+    "telefono": ""
+  },
+  "paises": [
+    {
+      "slug": "peru",
+      "nombre": {
+        "es": "Perú",
+        "en": "Peru",
+        "cs": "Peru"
+      },
+      "idiomas": [
+        "es"
+      ],
+      "jefe": {
+        "nombre": "",
+        "telefono": ""
+      },
+      "hotel": {
+        "nombre": "",
+        "direccion": "",
+        "mapa": ""
+      },
+      "token": "y5yj77w7fr"
+    },
+    {
+      "slug": "chequia",
+      "nombre": {
+        "es": "República Checa",
+        "en": "Czech Republic",
+        "cs": "Česká republika"
+      },
+      "idiomas": [
+        "es",
+        "cs",
+        "en"
+      ],
+      "jefe": {
+        "nombre": "",
+        "telefono": ""
+      },
+      "hotel": {
+        "nombre": "",
+        "direccion": "",
+        "mapa": ""
+      },
+      "token": "zsqgfp3rtu"
+    }
+  ]
+}

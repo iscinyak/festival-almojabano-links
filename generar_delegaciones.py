@@ -1,0 +1,265 @@
+"""Genera las páginas de ayuda por delegación (para bailarines perdidos) y sus códigos QR.
+
+Uso:
+    python generar_delegaciones.py            # lee delegaciones.json y crea d/<pais>-<clave>/index.html
+    python generar_delegaciones.py --demo DIR # misma cosa con datos de ejemplo, escrita en DIR (para probar el diseño)
+
+Las páginas no llevan nombres ni documentos de las personas: solo hotel, teléfonos y emergencias.
+La carpeta de cada país lleva una clave aleatoria para que el link no se pueda adivinar.
+"""
+import html, json, re, secrets, shutil, sys
+from pathlib import Path
+from urllib.parse import quote
+
+import segno
+
+RAIZ = Path(__file__).parent
+DATOS = RAIZ / "delegaciones.json"
+
+# Textos por idioma. El "es" habla con quien encuentra a la persona; "cs" y "en" hablan con el bailarín.
+T = {
+    "es": {
+        "nombre": "Español",
+        "etiqueta": "Delegación · {pais}",
+        "titulo": "¿Alguien se perdió?",
+        "texto": "Esta persona forma parte de la delegación de {pais} del Festival Folclórico Internacional del Almojábano, "
+                 "en Dolega, Chiriquí. Por favor, ayúdala a llamar a los organizadores o llévala a su hotel. ¡Gracias!",
+        "llamar_comite": "Llamar al comité organizador",
+        "llamar_jefe": "Llamar al jefe de la delegación",
+        "hotel": "Hotel de la delegación",
+        "taxi": "Muestra esta dirección al taxista",
+        "mapa": "Abrir en el mapa",
+        "sede": "Recinto del Almojábano",
+        "sede_nota": "Sede del festival · Dolega, Chiriquí",
+        "emergencia": "Emergencias en Panamá",
+        "llamar_911": "Llamar al 911",
+        "fechas": "Festival del 20 al 24 de enero de 2027",
+    },
+    "cs": {
+        "nombre": "Čeština",
+        "etiqueta": "Delegace · {pais}",
+        "titulo": "Ztratili jste se?",
+        "texto": "Jste součástí delegace „{pais}“ na Mezinárodním folklorním festivalu Almojábano v Dolega, provincie Chiriquí, Panama. "
+                 "Ukažte tuto stránku komukoli, kdo vám může pomoci.",
+        "llamar_comite": "Zavolat organizátorům",
+        "llamar_jefe": "Zavolat vedoucímu delegace",
+        "hotel": "Hotel delegace",
+        "taxi": "Ukažte tuto adresu řidiči taxi",
+        "mapa": "Otevřít v mapě",
+        "sede": "Areál festivalu",
+        "sede_nota": "Místo konání festivalu · Dolega, Chiriquí",
+        "emergencia": "Tísňová linka v Panamě",
+        "llamar_911": "Zavolat 911",
+        "fechas": "Festival 20.–24. ledna 2027",
+    },
+    "en": {
+        "nombre": "English",
+        "etiqueta": "Delegation · {pais}",
+        "titulo": "Are you lost?",
+        "texto": "You are part of the {pais} delegation at the Almojábano International Folk Festival in Dolega, Chiriquí, Panama. "
+                 "Show this page to anyone who can help you.",
+        "llamar_comite": "Call the festival organizers",
+        "llamar_jefe": "Call your delegation head",
+        "hotel": "Delegation hotel",
+        "taxi": "Show this address to the taxi driver",
+        "mapa": "Open in maps",
+        "sede": "Almojábano festival grounds",
+        "sede_nota": "Festival venue · Dolega, Chiriquí",
+        "emergencia": "Emergencies in Panama",
+        "llamar_911": "Call 911",
+        "fechas": "Festival: 20–24 January 2027",
+    },
+}
+
+SEDE_MAPA = "https://www.google.com/maps/search/?api=1&query=" + quote("Recinto del Almojábano, Dolega, Chiriquí, Panamá")
+LOGO = "https://www.festivaldelalmojabano.com/web/image/334-0d83a8a4/festival-logo-centro.svg"
+
+IC_TEL = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+          '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 '
+          '12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>')
+IC_PIN = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+          '<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>')
+
+CSS = """
+:root{--gold:#ffb000;--sun:#ffc21a;--orange:#f07a1a;--coral:#e8545e;--purple:#9e328a;--ink:#1d1020;--cream:#fff4d6;
+--f-display:"Rubik Spray Paint","Arial Black",Impact,sans-serif;--f-text:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:500 1.0625rem/1.45 var(--f-text);color:var(--ink);background:var(--purple)}
+.wrap{min-height:100vh;min-height:100dvh;background:linear-gradient(180deg,var(--gold) 0%,var(--sun) 30%,var(--gold) 46%,var(--orange) 66%,var(--coral) 84%,var(--purple) 100%)}
+.page{width:min(100%,520px);margin:0 auto;padding:max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(36px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+.logo{display:block;width:min(70%,260px);height:auto;margin:4px auto 0;filter:drop-shadow(0 10px 14px rgba(120,60,0,.22))}
+.label{display:flex;width:fit-content;max-width:100%;margin:18px auto 0;background:var(--ink);color:#fff;border-radius:999px;padding:10px 20px;font:400 .9rem/1.1 var(--f-display);text-transform:uppercase;text-align:center}
+.langs{display:flex;justify-content:center;gap:8px;margin:16px 0 0;flex-wrap:wrap}
+.langs button{border:0;border-radius:999px;padding:10px 18px;min-height:44px;background:rgba(255,255,255,.6);color:var(--ink);font:400 .85rem/1 var(--f-display);text-transform:uppercase;cursor:pointer}
+.langs button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.langs button:focus-visible,.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+section[hidden]{display:none}
+.card{margin-top:16px;padding:22px 22px 24px;border-radius:28px;background:var(--cream);box-shadow:0 14px 30px rgba(29,16,32,.18)}
+.card h1,.card h2{margin:0 0 8px;font:400 clamp(1.5rem,7vw,1.9rem)/1.08 var(--f-display);text-transform:uppercase;color:var(--purple)}
+.card h2{font-size:1.2rem}
+.card p{margin:0 0 16px;font-weight:600}
+.card p:last-child{margin-bottom:0}
+.fechas{margin:14px 0 0;text-align:center;font:400 .8rem/1.2 var(--f-display);text-transform:uppercase}
+.btns{display:grid;gap:10px}
+.btn{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;min-height:64px;padding:10px 12px 10px 22px;border-radius:999px;background:#fff;color:var(--ink);text-decoration:none;box-shadow:0 8px 18px rgba(29,16,32,.14);transition:transform .16s var(--ease)}
+.btn strong{font:400 .95rem/1.15 var(--f-display);text-transform:uppercase}
+.btn small{display:block;margin-top:3px;font:600 .85rem/1.2 var(--f-text);opacity:.75;text-transform:none}
+.btn i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff}
+.btn i svg{width:20px;height:20px}
+.btn:active{transform:scale(.97)}
+.btn-ink{background:var(--ink);color:#fff}.btn-ink i{background:var(--gold);color:var(--ink)}
+.btn-sos{background:var(--coral)}.btn-sos i{background:var(--ink)}
+.dir{margin:0 0 14px;padding:16px;border-radius:18px;background:#fff;font:800 1.35rem/1.25 var(--f-text);overflow-wrap:anywhere}
+.dir span{display:block;margin-bottom:4px;font:600 .85rem/1.2 var(--f-text);opacity:.7}
+.foot{margin:22px 0 0;text-align:center;color:#fff;font-size:.8rem;font-weight:600}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+"""
+
+JS = """
+(function(){var s=[].slice.call(document.querySelectorAll('[data-lang]'));if(s.length<2)return;
+var bar=document.getElementById('langs'),b=[].slice.call(bar.querySelectorAll('button'));bar.hidden=false;
+function show(l){s.forEach(function(x){x.hidden=x.dataset.lang!==l});b.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.pick===l)})}
+var n=(navigator.language||'es').slice(0,2).toLowerCase(),l=s.map(function(x){return x.dataset.lang});
+show(l.indexOf(n)>-1?n:l[0]);b.forEach(function(x){x.addEventListener('click',function(){show(x.dataset.pick)})});})();
+"""
+
+
+def tel(num):
+    return "tel:" + re.sub(r"[^\d+]", "", num)
+
+
+def e(s):
+    return html.escape(s, quote=True)
+
+
+def boton(href, icono, titulo, sub="", clase=""):
+    sub_html = f"<small>{e(sub)}</small>" if sub else ""
+    return f'<a class="btn {clase}" href="{e(href)}"><span><strong>{e(titulo)}</strong>{sub_html}</span><i>{icono}</i></a>'
+
+
+def bloque(lang, pais, comite_tel, jefe, hotel):
+    t = T[lang]
+    nombre = pais["nombre"].get(lang) or pais["nombre"]["es"]
+    llamadas = []
+    if comite_tel:
+        llamadas.append(boton(tel(comite_tel), IC_TEL, t["llamar_comite"], comite_tel, "btn-ink"))
+    if jefe.get("telefono"):
+        quien = " · ".join(x for x in (jefe.get("nombre"), jefe["telefono"]) if x)
+        llamadas.append(boton(tel(jefe["telefono"]), IC_TEL, t["llamar_jefe"], quien))
+    llamadas.append(boton("tel:911", IC_TEL, t["llamar_911"], t["emergencia"], "btn-sos"))
+
+    partes = [f'<section data-lang="{lang}" lang="{lang}">',
+              f'<div class="card"><h1>{e(t["titulo"])}</h1><p>{e(t["texto"].format(pais=nombre))}</p>'
+              f'<div class="btns">{"".join(llamadas)}</div></div>']
+
+    if hotel.get("nombre") or hotel.get("direccion"):
+        consulta = ", ".join(x for x in (hotel.get("nombre"), hotel.get("direccion")) if x)
+        mapa = hotel.get("mapa") or "https://www.google.com/maps/search/?api=1&query=" + quote(consulta)
+        dir_html = f'<div class="dir"><span>{e(t["taxi"])}</span>'
+        if hotel.get("nombre"):
+            dir_html += f'{e(hotel["nombre"])}<br>'
+        dir_html += f'{e(hotel.get("direccion", ""))}</div>'
+        partes.append(f'<div class="card"><h2>{e(t["hotel"])}</h2>{dir_html}'
+                      f'<div class="btns">{boton(mapa, IC_PIN, t["mapa"])}</div></div>')
+
+    partes.append(f'<div class="card"><h2>{e(t["sede"])}</h2><p>{e(t["sede_nota"])}</p>'
+                  f'<div class="btns">{boton(SEDE_MAPA, IC_PIN, t["mapa"])}</div></div>')
+    partes.append(f'<p class="fechas">{e(t["fechas"])}</p></section>')
+    return "".join(partes)
+
+
+def pagina(pais, comite_tel):
+    idiomas = pais["idiomas"]
+    nombre_es = pais["nombre"]["es"]
+    selector = ""
+    if len(idiomas) > 1:
+        botones = "".join(f'<button type="button" data-pick="{l}" aria-pressed="false">{e(T[l]["nombre"])}</button>' for l in idiomas)
+        selector = f'<div class="langs" id="langs" hidden>{botones}</div>'
+    bloques = "".join(bloque(l, pais, comite_tel, pais.get("jefe", {}), pais.get("hotel", {})) for l in idiomas)
+    return f"""<!doctype html>
+<html lang="{idiomas[0]}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Delegación {e(nombre_es)} · Festival del Almojábano</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ffb000">
+<link rel="icon" href="https://www.festivaldelalmojabano.com/web/image/327-110a257a/festival-favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Rubik+Spray+Paint&display=swap" rel="stylesheet">
+<style>{CSS}</style>
+</head>
+<body>
+<div class="wrap"><main class="page">
+<img class="logo" src="{LOGO}" alt="Festival Folklórico Internacional del Almojábano con Queso" width="586" height="300">
+<h2 class="label">{e(T["es"]["etiqueta"].format(pais=nombre_es))}</h2>
+{selector}
+{bloques}
+<p class="foot">festivaldelalmojabano.com</p>
+</main></div>
+<script>{JS}</script>
+</body>
+</html>
+"""
+
+
+DEMO = {
+    "comite": "+507 6000-0000",
+    "jefe": {"nombre": "Nombre Apellido", "telefono": "+507 6111-1111"},
+    "hotel": {"nombre": "Hotel de Ejemplo", "direccion": "Calle Principal, David, Chiriquí, Panamá", "mapa": ""},
+}
+
+
+def main():
+    demo = None
+    if "--demo" in sys.argv:
+        demo = Path(sys.argv[sys.argv.index("--demo") + 1]).resolve()
+
+    datos = json.loads(DATOS.read_text(encoding="utf-8"))
+    comite_tel = datos["comite"].get("telefono", "")
+    base = datos["dominio"].rstrip("/")
+    destino = demo or RAIZ
+    if demo:
+        comite_tel = DEMO["comite"]
+        shutil.rmtree(demo, ignore_errors=True)
+        demo.mkdir(parents=True)
+
+    qr_dir = destino / "qr-delegaciones"
+    qr_dir.mkdir(exist_ok=True)
+    avisos, cambiado = [], False
+
+    for p in datos["paises"]:
+        if not p.get("token"):
+            p["token"] = "".join(secrets.choice("abcdefghjkmnpqrstuvwxyz23456789") for _ in range(10))
+            cambiado = True
+        if demo:
+            p = {**p, "jefe": DEMO["jefe"], "hotel": DEMO["hotel"]}
+        else:
+            if not comite_tel:
+                avisos.append(f"{p['slug']}: falta el teléfono del comité")
+            if not p["jefe"].get("telefono"):
+                avisos.append(f"{p['slug']}: falta el teléfono del jefe de delegación")
+            if not p["hotel"].get("direccion"):
+                avisos.append(f"{p['slug']}: falta la dirección del hotel")
+
+        carpeta = destino / "d" / f"{p['slug']}-{p['token']}"
+        carpeta.mkdir(parents=True, exist_ok=True)
+        (carpeta / "index.html").write_text(pagina(p, comite_tel), encoding="utf-8")
+
+        url = f"{base}/d/{p['slug']}-{p['token']}/"
+        qr = segno.make(url, error="m")
+        qr.save(qr_dir / f"{p['slug']}.svg", scale=10, border=2)
+        qr.save(qr_dir / f"{p['slug']}.png", scale=24, border=2)
+        print(f"{p['slug']:10} {url}")
+
+    (destino / "robots.txt").write_text("User-agent: *\nDisallow: /d/\n", encoding="utf-8")
+    if cambiado and not demo:
+        DATOS.write_text(json.dumps(datos, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    for a in avisos:
+        print("PENDIENTE:", a)
+
+
+if __name__ == "__main__":
+    main()
