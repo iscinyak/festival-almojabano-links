@@ -28,6 +28,28 @@
       "token": "y5yj77w7fr"
     },
     {
+      "slug": "mexico",
+      "nombre": {
+        "es": "México",
+        "en": "Mexico",
+        "cs": "Mexiko"
+      },
+      "idiomas": [
+        "es"
+      ],
+      "jefe": {
+        "nombre": "",
+        "telefono": ""
+      },
+      "hotel": {
+        "titulo": "Fundación Corella",
+        "nombre": "",
+        "direccion": "",
+        "mapa": "https://maps.app.goo.gl/7Yz7dyRHcTYqxfdv7"
+      },
+      "token": "8fb8wppqj8"
+    },
+    {
       "slug": "chequia",
       "nombre": {
         "es": "República Checa",
