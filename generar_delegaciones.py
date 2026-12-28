@@ -4,8 +4,11 @@ Uso:
     python generar_delegaciones.py            # lee delegaciones.json y crea d/<pais>-<clave>/index.html
     python generar_delegaciones.py --demo DIR # misma cosa con datos de ejemplo, escrita en DIR (para probar el diseño)
 
-También crea internacionales/index.html: una sola página con los guías de todos los países, el 911 y los mapas.
-Esa página no se enlaza desde la principal ni se nombra en robots.txt (nombrarla ahí la delataría).
+También crea la parte de delegaciones internacionales:
+    internacionales/index.html           copia de la portada (index.html) sin el conteo y con el botón "¿Te perdiste?"
+    internacionales/perdidos/index.html  los guías de todos los países, el 911 y los mapas
+No se enlazan desde la principal ni se nombran en robots.txt (nombrarlas ahí las delataría).
+Si cambia index.html, hay que volver a correr este programa para que la copia quede igual.
 
 Las páginas no llevan nombres ni documentos de las personas: solo hotel, teléfonos y emergencias.
 La carpeta de cada país lleva una clave aleatoria para que el link no se pueda adivinar.
@@ -39,7 +42,7 @@ T = {
         "fechas": "Festival del 20 al 24 de enero de 2027",
         "intl_texto": "Esta persona viene con una delegación internacional del Festival Folclórico Internacional del Almojábano. "
                       "Busca su país y llama a uno de sus guías. ¡Gracias!",
-        "guia": "Guía", "guias": "Guías · {pais}",
+        "guia": "Guía", "guias": "Guías · {pais}", "volver": "Volver",
     },
     "cs": {
         "nombre": "Čeština",
@@ -59,7 +62,7 @@ T = {
         "fechas": "Festival 20.–24. ledna 2027",
         "intl_texto": "Najděte svou zemi a zavolejte jednomu ze svých průvodců. "
                       "Tuto stránku můžete ukázat komukoli, kdo vám může pomoci.",
-        "guia": "Průvodce", "guias": "Průvodci · {pais}",
+        "guia": "Průvodce", "guias": "Průvodci · {pais}", "volver": "Zpět",
     },
     "en": {
         "nombre": "English",
@@ -79,7 +82,7 @@ T = {
         "fechas": "Festival: 20–24 January 2027",
         "intl_texto": "Find your country and call one of your guides. "
                       "You can show this page to anyone who can help you.",
-        "guia": "Guide", "guias": "Guides · {pais}",
+        "guia": "Guide", "guias": "Guides · {pais}", "volver": "Back",
     },
 }
 
@@ -94,6 +97,9 @@ IC_TEL = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
           '12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>')
 IC_PIN = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
           '<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>')
+
+IC_VOLVER = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+             '<path d="M19 12H5M11 6l-6 6 6 6"/></svg>')
 
 CSS = """
 :root{--gold:#ffb000;--sun:#ffc21a;--orange:#f07a1a;--coral:#e8545e;--purple:#9e328a;--ink:#1d1020;--cream:#fff4d6;
@@ -134,6 +140,9 @@ section[hidden]{display:none}
 CSS_INTL = """
 .card .pais{margin:26px 0 10px;font:400 1.15rem/1.1 var(--f-display);text-transform:uppercase;color:var(--ink)}
 .card .sos{margin-top:26px}
+.volver{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 12px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font:400 .85rem/1 var(--f-display);text-transform:uppercase}
+.volver svg{width:18px;height:18px}
+.volver:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .mapa{display:block;width:100%;height:240px;margin:0 0 14px;border:0;border-radius:18px;background:#fff}
 """
 
@@ -143,6 +152,55 @@ var bar=document.getElementById('langs'),b=[].slice.call(bar.querySelectorAll('b
 function show(l){s.forEach(function(x){x.hidden=x.dataset.lang!==l});b.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.pick===l)})}
 var n=(navigator.language||'es').slice(0,2).toLowerCase(),l=s.map(function(x){return x.dataset.lang});
 show(l.indexOf(n)>-1?n:l[0]);b.forEach(function(x){x.addEventListener('click',function(){show(x.dataset.pick)})});})();
+"""
+
+
+# Idioma en las páginas de internacionales: el elegido se recuerda y vale para las dos pantallas.
+JS_INTL = """
+(function(){var K='festival-idioma',d=document,L=['es','cs','en'],T=window.TEXTOS||{},todos=function(q){return [].slice.call(d.querySelectorAll(q))};
+var s=todos('[data-lang]'),b=todos('[data-pick]'),t=todos('[data-t]'),a=todos('[data-t-aviso]');
+t.forEach(function(x){x.textoEs=x.textContent});a.forEach(function(x){x.avisoEs=x.dataset.aviso});
+function dice(l,k,es){return (T[l]&&T[l][k])||es}
+function show(l){d.documentElement.lang=l;s.forEach(function(x){x.hidden=x.dataset.lang!==l});
+b.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.pick===l)});
+t.forEach(function(x){x.textContent=dice(l,x.dataset.t,x.textoEs)});a.forEach(function(x){x.dataset.aviso=dice(l,x.dataset.tAviso,x.avisoEs)})}
+function actual(){var l;try{l=localStorage.getItem(K)}catch(e){}
+if(L.indexOf(l)<0)l=(navigator.language||'es').slice(0,2).toLowerCase();return L.indexOf(l)<0?'es':l}
+b.forEach(function(x){x.addEventListener('click',function(){try{localStorage.setItem(K,x.dataset.pick)}catch(e){}show(x.dataset.pick)})});
+window.addEventListener('pageshow',function(e){if(e.persisted)show(actual())});
+d.getElementById('langs').hidden=false;show(actual())})();
+"""
+
+# Portada de internacionales: clave -> (texto en español tal como está en la página, checo, inglés)
+PORTADA = {
+    "fecha": ("20 al 24 · Enero 2027", "20.–24. ledna 2027", "20–24 January 2027"),
+    "lema": ("Panamá, tradición que une al mundo", "Panama, tradice, která spojuje svět", "Panama, a tradition that unites the world"),
+    "enlaces": ("Enlaces", "Odkazy", "Links"),
+    "edicion": ("Edición 2027", "Ročník 2027", "2027 Edition"),
+    "programa": ("Programa 2027", "Program 2027", "2027 Program"),
+    "programa_nota": ("Del miércoles 20 al domingo 24 de enero", "Od středy 20. do neděle 24. ledna", "Wednesday 20 to Sunday 24 January"),
+    "perdido": ("¿Te perdiste?", "Ztratili jste se?", "Are you lost?"),
+    "perdido_nota": ("Guías, 911 y mapas", "Průvodci, linka 911 a mapy", "Guides, 911 and maps"),
+    "fotos": ("Fotos", "Fotky", "Photos"),
+    "fotos_nota": ("Galería del festival", "Galerie festivalu", "Festival gallery"),
+    "pronto": ("Próximamente", "Již brzy", "Coming soon"),
+    "entendido": ("Entendido", "Rozumím", "Got it"),
+    "web": ("Web oficial:", "Oficiální web:", "Official website:"),
+}
+AVISOS_PORTADA = {
+    "aviso_programa": ("El programa 2027 estará disponible muy pronto.", "Program 2027 bude k dispozici již brzy.", "The 2027 program will be available very soon."),
+    "aviso_fotos": ("Las fotos del festival estarán disponibles muy pronto.", "Fotky z festivalu budou k dispozici již brzy.", "The festival photos will be available very soon."),
+}
+CSS_PORTADA = """  /* Selector de idioma */
+  .langs { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; position: relative; z-index: 2; }
+  .langs button {
+    border: 0; border-radius: 999px; padding: 10px 18px; min-height: 44px; cursor: pointer;
+    background: rgba(255, 255, 255, .6); color: var(--ink);
+    font: 400 .85rem/1 var(--f-display); text-transform: uppercase;
+  }
+  .langs button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .langs button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
 """
 
 
@@ -246,10 +304,41 @@ def pagina_internacional(paises):
                + tarjeta_mapa(idiomas, lambda t: fundacion["titulo"], None, MAPA_FUNDACION, fundacion["mapa"])
                + tarjeta_mapa(idiomas, lambda t: t["sede"], lambda t: t["sede_nota"], MAPA_SEDE, SEDE_MAPA)
                + f'<p class="fechas">{por_idioma(idiomas, lambda t: t["fechas"])}</p>')
-    return documento("Delegaciones internacionales", "Delegaciones internacionales", idiomas, bloques, False, CSS + CSS_INTL)
+    volver = f'<a class="volver" href="../">{IC_VOLVER}{por_idioma(idiomas, lambda t: t["volver"])}</a>'
+    return documento("¿Te perdiste?", "Delegaciones internacionales", idiomas, bloques, False, CSS + CSS_INTL, volver, JS_INTL)
 
 
-def documento(titulo, etiqueta, idiomas, bloques, ejemplo, css=CSS):
+def portada_internacional():
+    """La portada (index.html) sin el conteo, con "¿Te perdiste?" en lugar de "Grupos nacionales" y en tres idiomas."""
+    pag = (RAIZ / "index.html").read_text(encoding="utf-8")
+
+    def cambia(patron, nuevo):
+        nonlocal pag
+        pag, n = re.subn(patron, lambda m: nuevo, pag, flags=re.S)
+        if n != 1:
+            sys.exit(f"index.html cambió y no encuentro (o está repetido): {patron}")
+
+    cambia(r'<title>.*?</title>', '<title>Delegaciones internacionales · Festival del Almojábano</title>\n'
+                                  '<meta name="robots" content="noindex, nofollow, noarchive">')
+    cambia(r'  /\* Cuenta regresiva \*/.*?(?=  /\* Etiqueta tipo)', CSS_PORTADA)
+    cambia(r'  <div class="count" id="count".*?</div>\n  </div>\n\n', f'  {selector_idiomas(["es", "cs", "en"])}\n\n')
+    cambia(r'<script>\s*// Cuenta regresiva.*?</script>\n', '')
+    cambia(r'href="https://www\.festivaldelalmojabano\.com/grupos-nacionales"', 'href="perdidos/"')
+    cambia(r'<strong>Grupos nacionales</strong><span>.*?</span>',
+           f'<strong>{PORTADA["perdido"][0]}</strong><span>{PORTADA["perdido_nota"][0]}</span>')
+
+    cambia(r'Enlaces (?=<b>)', '<span>Enlaces</span> ')
+    cambia(r'Web oficial: (?=<a )', '<span>Web oficial:</span> ')
+    for clave, (es, _, _) in PORTADA.items():
+        cambia(rf'(?<=[a-z0-9"])>{re.escape(es)}(?=</)', f' data-t="{clave}">{es}')
+    for clave, (es, _, _) in AVISOS_PORTADA.items():
+        cambia(rf'data-aviso="{re.escape(es)}"', f'data-t-aviso="{clave}" data-aviso="{es}"')
+    textos = {l: {k: v[n] for k, v in {**PORTADA, **AVISOS_PORTADA}.items()} for n, l in ((1, "cs"), (2, "en"))}
+    cambia(r'</body>', f'<script>window.TEXTOS={json.dumps(textos, ensure_ascii=False)};{JS_INTL}</script>\n</body>')
+    return pag
+
+
+def documento(titulo, etiqueta, idiomas, bloques, ejemplo, css=CSS, arriba="", js=JS):
     banner = '<p class="ejemplo">Datos de ejemplo · Sample data</p>' if ejemplo else ""
     selector = selector_idiomas(idiomas)
     return f"""<!doctype html>
@@ -269,14 +358,14 @@ def documento(titulo, etiqueta, idiomas, bloques, ejemplo, css=CSS):
 </head>
 <body>
 <div class="wrap"><main class="page">
-{banner}
+{banner}{arriba}
 <img class="logo" src="{LOGO}" alt="Festival Folklórico Internacional del Almojábano con Queso" width="586" height="300">
 <h2 class="label">{e(etiqueta)}</h2>
 {selector}
 {bloques}
 <p class="foot">festivaldelalmojabano.com</p>
 </main></div>
-<script>{JS}</script>
+<script>{js}</script>
 </body>
 </html>
 """
@@ -335,8 +424,9 @@ def main():
         print(f"{p['slug']:10} {url}")
 
     carpeta = destino / "internacionales"
-    carpeta.mkdir(exist_ok=True)
-    (carpeta / "index.html").write_text(pagina_internacional(datos["paises"]), encoding="utf-8")
+    (carpeta / "perdidos").mkdir(parents=True, exist_ok=True)
+    (carpeta / "index.html").write_text(portada_internacional(), encoding="utf-8")
+    (carpeta / "perdidos" / "index.html").write_text(pagina_internacional(datos["paises"]), encoding="utf-8")
     print(f"{'todos':10} {base}/internacionales/")
     for p in datos["paises"]:
         for n, g in enumerate(p["guias"], 1):

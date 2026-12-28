@@ -5,67 +5,461 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Delegaciones internacionales · Festival del Almojábano</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="referrer" content="no-referrer">
+<meta name="description" content="Festival Folclórico Internacional CIOFF. Dolega, Chiriquí, Panamá. Del 20 al 24 de enero de 2027: programa, concursos, fotos y más.">
 <meta name="theme-color" content="#ffb000">
+<meta property="og:title" content="Festival del Almojábano 2027">
+<meta property="og:description" content="Programa, concursos, fotos y redes del festival. Dolega, Chiriquí, Panamá.">
+<meta property="og:type" content="website">
 <link rel="icon" href="https://www.festivaldelalmojabano.com/web/image/327-110a257a/festival-favicon.svg">
+<link rel="apple-touch-icon" href="https://www.festivaldelalmojabano.com/web/image/308-44976948/festival-apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Rubik+Spray+Paint&display=swap" rel="stylesheet">
 <style>
-:root{--gold:#ffb000;--sun:#ffc21a;--orange:#f07a1a;--coral:#e8545e;--purple:#9e328a;--ink:#1d1020;--cream:#fff4d6;
---f-display:"Rubik Spray Paint","Arial Black",Impact,sans-serif;--f-text:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;--ease:cubic-bezier(.23,1,.32,1)}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;font:500 1.0625rem/1.45 var(--f-text);color:var(--ink);background:var(--purple)}
-.wrap{min-height:100vh;min-height:100dvh;background:linear-gradient(180deg,var(--gold) 0%,var(--sun) 30%,var(--gold) 46%,var(--orange) 66%,var(--coral) 84%,var(--purple) 100%)}
-.page{width:min(100%,520px);margin:0 auto;padding:max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(36px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
-.logo{display:block;width:min(70%,260px);height:auto;margin:4px auto 0;filter:drop-shadow(0 10px 14px rgba(120,60,0,.22))}
-.label{display:flex;width:fit-content;max-width:100%;margin:18px auto 0;background:var(--ink);color:#fff;border-radius:999px;padding:10px 20px;font:400 .9rem/1.1 var(--f-display);text-transform:uppercase;text-align:center}
-.langs{display:flex;justify-content:center;gap:8px;margin:16px 0 0;flex-wrap:wrap}
-.langs button{border:0;border-radius:999px;padding:10px 18px;min-height:44px;background:rgba(255,255,255,.6);color:var(--ink);font:400 .85rem/1 var(--f-display);text-transform:uppercase;cursor:pointer}
-.langs button[aria-pressed="true"]{background:var(--ink);color:#fff}
-.langs button:focus-visible,.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
-section[hidden]{display:none}
-.card{margin-top:16px;padding:22px 22px 24px;border-radius:28px;background:var(--cream);box-shadow:0 14px 30px rgba(29,16,32,.18)}
-.card h1,.card h2{margin:0 0 8px;font:400 clamp(1.5rem,7vw,1.9rem)/1.08 var(--f-display);text-transform:uppercase;color:var(--purple)}
-.card h2{font-size:1.2rem}
-.card p{margin:0 0 16px;font-weight:600}
-.card p:last-child{margin-bottom:0}
-.fechas{margin:14px 0 0;text-align:center;font:400 .8rem/1.2 var(--f-display);text-transform:uppercase}
-.btns{display:grid;gap:10px}
-.btn{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;min-height:64px;padding:10px 12px 10px 22px;border-radius:999px;background:#fff;color:var(--ink);text-decoration:none;box-shadow:0 8px 18px rgba(29,16,32,.14);transition:transform .16s var(--ease)}
-.btn strong{font:400 .95rem/1.15 var(--f-display);text-transform:uppercase}
-.btn small{display:block;margin-top:3px;font:600 .85rem/1.2 var(--f-text);opacity:.75;text-transform:none}
-.btn i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff}
-.btn i svg{width:20px;height:20px}
-.btn:active{transform:scale(.97)}
-.btn-ink{background:var(--ink);color:#fff}.btn-ink i{background:var(--gold);color:var(--ink)}
-.btn-sos{background:var(--coral)}.btn-sos i{background:var(--ink)}
-.dir{margin:0 0 14px;padding:16px;border-radius:18px;background:#fff;font:800 1.35rem/1.25 var(--f-text);overflow-wrap:anywhere}
-.dir span{display:block;margin-bottom:4px;font:600 .85rem/1.2 var(--f-text);opacity:.7}
-.ejemplo{margin:0 0 14px;padding:10px 16px;border-radius:14px;background:var(--ink);color:#fff;text-align:center;font:400 .85rem/1.2 var(--f-display);text-transform:uppercase}
-.foot{margin:22px 0 0;text-align:center;color:#fff;font-size:.8rem;font-weight:600}
-@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+  :root {
+    --gold: #ffb000;
+    --sun: #ffc21a;
+    --orange: #f07a1a;
+    --coral: #e8545e;
+    --purple: #9e328a;
+    --violet: #6d3fa0;
+    --night: #17141c;
+    --ink: #1d1020;
+    --cream: #fff4d6;
+    --f-display: "Rubik Spray Paint", "Arial Black", Impact, sans-serif;
+    --f-text: "Figtree", "Segoe UI", Helvetica, Arial, sans-serif;
+    --ease-out: cubic-bezier(.23, 1, .32, 1);
+  }
 
-.card .pais{margin:26px 0 10px;font:400 1.15rem/1.1 var(--f-display);text-transform:uppercase;color:var(--ink)}
-.card .sos{margin-top:26px}
-.mapa{display:block;width:100%;height:240px;margin:0 0 14px;border:0;border-radius:18px;background:#fff}
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font: 500 1.0625rem/1.45 var(--f-text);
+    color: var(--ink);
+    background: var(--purple);
+  }
+  .wrap {
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow: hidden;
+    overflow: clip;
+    background:
+      linear-gradient(180deg,
+        var(--gold) 0%,
+        var(--sun) 30%,
+        var(--gold) 46%,
+        var(--orange) 66%,
+        var(--coral) 84%,
+        var(--purple) 100%);
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+
+  .page {
+    position: relative;
+    width: min(100%, 560px);
+    margin: 0 auto;
+    padding:
+      max(20px, env(safe-area-inset-top))
+      max(20px, env(safe-area-inset-right))
+      max(28px, env(safe-area-inset-bottom))
+      max(20px, env(safe-area-inset-left));
+  }
+
+  /* Fecha y lugar, como en la cabecera de la web */
+  .meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 0;
+    font: 400 clamp(.8rem, 3.4vw, 1rem)/1.15 var(--f-display);
+    text-transform: uppercase;
+    position: relative;
+    z-index: 2;
+  }
+  .meta span:last-child { text-align: right; }
+
+  .logo {
+    width: min(100%, 440px);
+    margin: clamp(18px, 6vw, 34px) auto 0;
+    position: relative;
+    z-index: 2;
+    filter: drop-shadow(0 12px 18px rgba(120, 60, 0, .22));
+  }
+  .logo img { width: 100%; height: auto; }
+
+  .tagline {
+    margin: 18px 0 0;
+    text-align: center;
+    font: 400 clamp(1rem, 4.6vw, 1.35rem)/1.1 var(--f-display);
+    text-transform: uppercase;
+    position: relative;
+    z-index: 2;
+  }
+  .sub {
+    margin: 8px auto 0;
+    max-width: 30ch;
+    text-align: center;
+    font-weight: 600;
+    font-size: .95rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Selector de idioma */
+  .langs { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; position: relative; z-index: 2; }
+  .langs button {
+    border: 0; border-radius: 999px; padding: 10px 18px; min-height: 44px; cursor: pointer;
+    background: rgba(255, 255, 255, .6); color: var(--ink);
+    font: 400 .85rem/1 var(--f-display); text-transform: uppercase;
+  }
+  .langs button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .langs button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+  /* Etiqueta tipo "CARTEL 2027" */
+  .label {
+    display: flex;
+    width: fit-content;
+    margin: 30px auto 14px;
+    gap: 8px;
+    align-items: center;
+    background: var(--ink);
+    color: #fff;
+    border-radius: 999px;
+    padding: 8px 8px 8px 16px;
+    font: 400 .8rem/1 var(--f-display);
+    text-transform: uppercase;
+    position: relative;
+    z-index: 2;
+  }
+  .label b {
+    background: var(--gold);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-weight: 400;
+  }
+  .label.solo { padding: 8px 16px; }
+
+  /* Botones de enlace */
+  .links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+    position: relative;
+    z-index: 2;
+  }
+  .btn {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 12px;
+    min-height: 68px;
+    padding: 12px 14px 12px 26px;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--ink);
+    text-decoration: none;
+    box-shadow: 0 10px 22px rgba(29, 16, 32, .16);
+    transition: transform .16s var(--ease-out), box-shadow .2s var(--ease-out);
+  }
+  .btn strong {
+    display: block;
+    font: 400 1rem/1.1 var(--f-display);
+    text-transform: uppercase;
+  }
+  .btn span {
+    display: block;
+    margin-top: 4px;
+    font-size: .82rem;
+    font-weight: 600;
+    line-height: 1.25;
+    opacity: .72;
+  }
+  .btn i {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fff;
+    flex: none;
+    transition: transform .2s var(--ease-out);
+  }
+  .btn svg { width: 18px; height: 18px; }
+  .btn-ink { background: var(--ink); color: #fff; }
+  .btn-ink i { background: var(--gold); color: var(--ink); }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 16px 28px rgba(29, 16, 32, .22); }
+  .btn:hover i { transform: translateX(3px); }
+  .btn:active { transform: scale(.97); }
+  .btn:focus-visible, .social a:focus-visible, .foot a:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+  }
+
+  button.btn {
+    width: 100%;
+    border: 0;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  /* Aviso "Próximamente" */
+  .aviso {
+    width: min(calc(100% - 40px), 400px);
+    padding: 34px 26px 26px;
+    border: 0;
+    border-radius: 28px;
+    background: var(--cream);
+    color: var(--ink);
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(29, 16, 32, .45);
+    overflow: visible;
+  }
+  .aviso::backdrop {
+    background: rgba(29, 16, 32, .62);
+    backdrop-filter: blur(4px);
+  }
+  .aviso[open] { animation: pop .28s var(--ease-out); }
+  @keyframes pop {
+    from { opacity: 0; transform: scale(.92) translateY(10px); }
+  }
+  .aviso img {
+    width: 110px;
+    margin: -78px auto 6px;
+    rotate: -6deg;
+    filter: drop-shadow(0 10px 14px rgba(29, 16, 32, .25));
+  }
+  .aviso h2 {
+    margin: 0;
+    font: 400 clamp(1.7rem, 8vw, 2.2rem)/1.05 var(--f-display);
+    text-transform: uppercase;
+    color: var(--purple);
+  }
+  .aviso p {
+    margin: 10px 0 22px;
+    font-weight: 600;
+  }
+  .aviso .cerrar {
+    min-height: 52px;
+    padding: 0 30px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
+    font: 400 .95rem/1 var(--f-display);
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: transform .16s var(--ease-out);
+  }
+  .aviso .cerrar:active { transform: scale(.97); }
+
+  /* Variante del aviso de Fotos: mismo fondo claro, título azul y la flor */
+  .aviso[data-tono="fotos"] h2 { color: #0f7f8f; }
+  .aviso[data-tono="fotos"] img { width: 92px; margin-top: -84px; rotate: 8deg; }
+  .aviso[data-tono="fotos"] .cerrar:focus-visible { outline-color: #0f7f8f; }
+  .aviso .cerrar:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
+
+  .mini {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .mini .btn {
+    grid-template-columns: 1fr;
+    min-height: 56px;
+    padding: 10px 16px;
+    text-align: center;
+  }
+  .mini .btn strong { font-size: .88rem; }
+
+  /* Redes */
+  .social {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 30px 0 0;
+    padding: 0;
+    list-style: none;
+    position: relative;
+    z-index: 2;
+  }
+  .social a {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fff;
+    transition: transform .16s var(--ease-out), background-color .2s var(--ease-out);
+  }
+  .social a:hover { transform: translateY(-2px) rotate(-6deg); background: var(--night); }
+  .social svg { width: 22px; height: 22px; }
+
+  .foot {
+    margin: 26px 0 0;
+    text-align: center;
+    color: #fff;
+    font-size: .82rem;
+    font-weight: 600;
+    position: relative;
+    z-index: 2;
+  }
+  .foot a { font-weight: 800; text-underline-offset: 3px; }
+
+  /* Stickers flotantes, como en la portada */
+  .sticker {
+    position: absolute;
+    z-index: 1;
+    width: var(--w, 90px);
+    pointer-events: none;
+    filter: drop-shadow(0 10px 14px rgba(29, 16, 32, .25));
+    animation: float var(--t, 7s) ease-in-out infinite;
+    animation-delay: var(--d, 0s);
+    rotate: var(--rot, 0deg);
+  }
+  .sticker img { width: 100%; height: auto; }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  .row { position: relative; }
+  .s-flor     { --w: 40px;  top: max(8px, env(safe-area-inset-top)); left: 50%; margin: 0 0 0 -20px; --rot: 8deg; }
+  .s-tambor   { --w: 44px;  top: 2px;   left: -6px;  margin: 0; --rot: -10deg; --d: -4s; --t: 8s; }
+  .s-colibri  { --w: 84px;  top: 22px;  right: -32px; margin: 0; --rot: -8deg; --d: -2s; }
+  .s-destello { --w: 30px;  top: 22px;  right: 14px; margin: 0; --t: 5s; }
+  .s-almo     { --w: 84px;  top: 24px;  left: -22px; margin: 0; --rot: -14deg; --d: -3s; }
+  .s-sombrero { --w: 88px;  top: 26px;  right: -26px; margin: 0; --rot: 12deg; --d: -1s; --t: 9s; }
+
+  @media (min-width: 700px) {
+    .page { padding-top: 36px; padding-bottom: 48px; }
+    .s-flor     { --w: 52px; margin-left: -26px; top: 20px; }
+    .s-tambor   { left: -110px; --w: 84px; top: -20px; }
+    .s-colibri  { right: -150px; --w: 150px; top: -10px; }
+    .s-destello { right: -40px; }
+    .s-almo     { left: -130px; --w: 130px; }
+    .s-sombrero { right: -140px; --w: 140px; top: 0; }
+  }
+  @media (max-width: 359px) {
+    .mini { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sticker { animation: none; }
+    .btn, .btn i, .social a { transition: none; }
+  }
 </style>
 </head>
 <body>
-<div class="wrap"><main class="page">
+<div class="wrap">
+<main class="page">
 
-<img class="logo" src="https://www.festivaldelalmojabano.com/web/image/334-0d83a8a4/festival-logo-centro.svg" alt="Festival Folklórico Internacional del Almojábano con Queso" width="586" height="300">
-<h2 class="label">Delegaciones internacionales</h2>
-<div class="langs" id="langs" hidden><button type="button" data-pick="es" aria-pressed="false">Español</button><button type="button" data-pick="cs" aria-pressed="false">Čeština</button><button type="button" data-pick="en" aria-pressed="false">English</button></div>
-<section data-lang="es" lang="es"><div class="card"><h1>¿Alguien se perdió?</h1><p>Esta persona viene con una delegación internacional del Festival Folclórico Internacional del Almojábano. Busca su país y llama a uno de sus guías. ¡Gracias!</p><h2 class="pais">Guías · Perú</h2><div class="btns"><a class="btn " href="tel:+50763201062"><span><strong>Joseph</strong><small>+507 6320-1062</small></span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></i></a><a class="btn " href="tel:+50764487131"><span><strong>Julio</strong><small>+507 6448-7131</small></span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></i></a></div><h2 class="pais">Guías · México</h2><div class="btns"><a class="btn " href="tel:+50762513885"><span><strong>Kelvin</strong><small>+507 6251-3885</small></span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></i></a><a class="btn " href="tel:+50763779666"><span><strong>Yibelis</strong><small>+507 6377-9666</small></span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></i></a></div><h2 class="pais">Guías · República Checa</h2><div class="btns"><a class="btn " href="tel:+50762724967"><span><strong>Adriana</strong><small>+507 6272-4967</small></span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></i></a><a class="btn " href="tel:+50768996786"><span><strong>Kevin</strong><small>+507 6899-6786</small></span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></i></a></div><div class="btns sos"><a class="btn btn-sos" href="tel:911"><span><strong>Llamar al 911</strong><small>Emergencias en Panamá</small></span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></i></a></div></div></section><section data-lang="cs" lang="cs"><div class="card"><h1>Ztratili jste se?</h1><p>Najděte svou zemi a zavolejte jednomu ze svých průvodců. Tuto stránku můžete ukázat komukoli, kdo vám může pomoci.</p><h2 class="pais">Průvodci · Peru</h2><div class="btns"><a class="btn " href="tel:+50763201062"><span><strong>Joseph</strong><small>+507 6320-1062</small></span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></i></a><a class="btn " href="tel:+50764487131"><span><strong>Julio</strong><small>+507 6448-7131</small></span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></i></a></div><h2 class="pais">Průvodci · Mexiko</h2><div class="btns"><a class="btn " href="tel:+50762513885"><span><strong>Kelvin</strong><small>+507 6251-3885</small></span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></i></a><a class="btn " href="tel:+50763779666"><span><strong>Yibelis</strong><small>+507 6377-9666</small></span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></i></a></div><h2 class="pais">Průvodci · Česká republika</h2><div class="btns"><a class="btn " href="tel:+50762724967"><span><strong>Adriana</strong><small>+507 6272-4967</small></span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></i></a><a class="btn " href="tel:+50768996786"><span><strong>Kevin</strong><small>+507 6899-6786</small></span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></i></a></div><div class="btns sos"><a class="btn btn-sos" href="tel:911"><span><strong>Zavolat 911</strong><small>Tísňová linka v Panamě</small></span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></i></a></div></div></section><section data-lang="en" lang="en"><div class="card"><h1>Are you lost?</h1><p>Find your country and call one of your guides. You can show this page to anyone who can help you.</p><h2 class="pais">Guides · Peru</h2><div class="btns"><a class="btn " href="tel:+50763201062"><span><strong>Joseph</strong><small>+507 6320-1062</small></span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></i></a><a class="btn " href="tel:+50764487131"><span><strong>Julio</strong><small>+507 6448-7131</small></span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></i></a></div><h2 class="pais">Guides · Mexico</h2><div class="btns"><a class="btn " href="tel:+50762513885"><span><strong>Kelvin</strong><small>+507 6251-3885</small></span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></i></a><a class="btn " href="tel:+50763779666"><span><strong>Yibelis</strong><small>+507 6377-9666</small></span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></i></a></div><h2 class="pais">Guides · Czech Republic</h2><div class="btns"><a class="btn " href="tel:+50762724967"><span><strong>Adriana</strong><small>+507 6272-4967</small></span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></i></a><a class="btn " href="tel:+50768996786"><span><strong>Kevin</strong><small>+507 6899-6786</small></span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></i></a></div><div class="btns sos"><a class="btn btn-sos" href="tel:911"><span><strong>Call 911</strong><small>Emergencies in Panama</small></span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></i></a></div></div></section><div class="card"><h2><span data-lang="es" lang="es">Fundación Corella</span><span data-lang="cs" lang="cs" hidden>Fundación Corella</span><span data-lang="en" lang="en" hidden>Fundación Corella</span></h2><iframe class="mapa" src="https://www.google.com/maps?q=8.501132,-82.4258346&amp;z=15&amp;hl=es&amp;output=embed" title="Fundación Corella" loading="lazy" allowfullscreen></iframe><div class="btns"><a class="btn" href="https://maps.app.goo.gl/7Yz7dyRHcTYqxfdv7"><span><strong><span data-lang="es" lang="es">Abrir en el mapa</span><span data-lang="cs" lang="cs" hidden>Otevřít v mapě</span><span data-lang="en" lang="en" hidden>Open in maps</span></strong></span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></i></a></div></div><div class="card"><h2><span data-lang="es" lang="es">Recinto del Almojábano</span><span data-lang="cs" lang="cs" hidden>Areál festivalu</span><span data-lang="en" lang="en" hidden>Almojábano festival grounds</span></h2><p><span data-lang="es" lang="es">Sede del festival · Dolega, Chiriquí</span><span data-lang="cs" lang="cs" hidden>Místo konání festivalu · Dolega, Chiriquí</span><span data-lang="en" lang="en" hidden>Festival venue · Dolega, Chiriquí</span></p><iframe class="mapa" src="https://www.google.com/maps?q=8.5645042,-82.4141281&amp;z=15&amp;hl=es&amp;output=embed" title="Recinto del Almojábano" loading="lazy" allowfullscreen></iframe><div class="btns"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Recinto%20del%20Almoj%C3%A1bano%2C%20Dolega%2C%20Chiriqu%C3%AD%2C%20Panam%C3%A1"><span><strong><span data-lang="es" lang="es">Abrir en el mapa</span><span data-lang="cs" lang="cs" hidden>Otevřít v mapě</span><span data-lang="en" lang="en" hidden>Open in maps</span></strong></span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></i></a></div></div><p class="fechas"><span data-lang="es" lang="es">Festival del 20 al 24 de enero de 2027</span><span data-lang="cs" lang="cs" hidden>Festival 20.–24. ledna 2027</span><span data-lang="en" lang="en" hidden>Festival: 20–24 January 2027</span></p>
-<p class="foot">festivaldelalmojabano.com</p>
-</main></div>
+  <p class="meta"><span data-t="fecha">20 al 24 · Enero 2027</span><span>Dolega, Chiriquí</span></p>
+
+  <figure class="sticker s-flor" aria-hidden="true"><img src="https://www.festivaldelalmojabano.com/web/image/496-ae5fb9dc/festival-stickers-flor.webp" alt=""></figure>
+
+  <h1 class="logo">
+    <img src="https://www.festivaldelalmojabano.com/web/image/334-0d83a8a4/festival-logo-centro.svg"
+         alt="Festival Folklórico Internacional del Almojábano con Queso" width="586" height="300">
+  </h1>
+
+  <p class="tagline" data-t="lema">Panamá, tradición que une al mundo</p>
+
+  <div class="langs" id="langs" hidden><button type="button" data-pick="es" aria-pressed="false">Español</button><button type="button" data-pick="cs" aria-pressed="false">Čeština</button><button type="button" data-pick="en" aria-pressed="false">English</button></div>
+
+  <div class="row">
+    <figure class="sticker s-tambor" aria-hidden="true"><img src="https://www.festivaldelalmojabano.com/web/image/498-60c6a2c5/festival-stickers-tambor.webp" alt=""></figure>
+    <figure class="sticker s-colibri" aria-hidden="true"><img src="https://www.festivaldelalmojabano.com/web/image/495-1eeb9d99/festival-stickers-colibri.webp" alt=""></figure>
+    <h2 class="label"><span data-t="enlaces">Enlaces</span> <b data-t="edicion">Edición 2027</b></h2>
+  </div>
+
+  <ul class="links">
+    <li>
+      <button class="btn btn-ink" type="button" aria-haspopup="dialog" data-t-aviso="aviso_programa" data-aviso="El programa 2027 estará disponible muy pronto." data-tono="programa" data-sticker="https://www.festivaldelalmojabano.com/web/image/495-1eeb9d99/festival-stickers-colibri.webp">
+        <div><strong data-t="programa">Programa 2027</strong><span data-t="programa_nota">Del miércoles 20 al domingo 24 de enero</span></div>
+        <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i>
+      </button>
+    </li>
+    <li>
+      <a class="btn" href="perdidos/">
+        <div><strong data-t="perdido">¿Te perdiste?</strong><span data-t="perdido_nota">Guías, 911 y mapas</span></div>
+        <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i>
+      </a>
+    </li>
+    <li>
+      <button class="btn" type="button" aria-haspopup="dialog" data-t-aviso="aviso_fotos" data-aviso="Las fotos del festival estarán disponibles muy pronto." data-tono="fotos" data-sticker="https://www.festivaldelalmojabano.com/web/image/496-ae5fb9dc/festival-stickers-flor.webp">
+        <div><strong data-t="fotos">Fotos</strong><span data-t="fotos_nota">Galería del festival</span></div>
+        <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i>
+      </button>
+    </li>
+  </ul>
+
+
+  <div class="row">
+    <figure class="sticker s-almo" aria-hidden="true"><img src="https://www.festivaldelalmojabano.com/web/image/337-d40c23c3/festival-stickers-almojabano.svg" alt=""></figure>
+    <figure class="sticker s-sombrero" aria-hidden="true"><img src="https://www.festivaldelalmojabano.com/web/image/497-588fb578/festival-stickers-sombrero.webp" alt=""></figure>
+  <ul class="social">
+    <li><a href="https://www.instagram.com/festivaldelalmojabano/" target="_blank" rel="noopener" aria-label="Instagram del festival">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".9" fill="currentColor" stroke="none"/></svg>
+    </a></li>
+    <li><a href="https://www.facebook.com/festivaldelalmojabano" target="_blank" rel="noopener" aria-label="Facebook del festival">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 21v-7.2h2.5l.4-3h-2.9V8.9c0-.9.3-1.5 1.5-1.5h1.5V4.7c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.300-3.700 3.800v2.400H8.200v3h2.500V21z"/></svg>
+    </a></li>
+    <li><a href="https://www.youtube.com/watch?v=hZLLWYUxgLQ" target="_blank" rel="noopener" aria-label="Transmisión del festival en YouTube">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.600 7.700a2.600 2.600 0 0 0-1.800-1.900C18.200 5.400 12 5.400 12 5.400s-6.200 0-7.800.4A2.600 2.600 0 0 0 2.400 7.700 27 27 0 0 0 2 12c0 1.500.1 2.900.4 4.300a2.600 2.600 0 0 0 1.800 1.900c1.600.4 7.800.4 7.800.4s6.200 0 7.800-.4a2.600 2.600 0 0 0 1.800-1.900c.3-1.400.4-2.800.4-4.300s-.1-2.900-.4-4.300zM10 15.100V8.900l5.200 3.100z"/></svg>
+    </a></li>
+  </ul>
+  </div>
+
+  <p class="foot"><span data-t="web">Web oficial:</span> <a href="https://www.festivaldelalmojabano.com/">festivaldelalmojabano.com</a></p>
+
+</main>
+</div>
+
+<dialog class="aviso" id="aviso-programa" aria-labelledby="aviso-titulo">
+  <img src="https://www.festivaldelalmojabano.com/web/image/495-1eeb9d99/festival-stickers-colibri.webp" alt="">
+  <h2 id="aviso-titulo" data-t="pronto">Próximamente</h2>
+  <p id="aviso-texto"></p>
+  <form method="dialog"><button class="cerrar" autofocus data-t="entendido">Entendido</button></form>
+</dialog>
+
 <script>
-(function(){var s=[].slice.call(document.querySelectorAll('[data-lang]'));if(s.length<2)return;
-var bar=document.getElementById('langs'),b=[].slice.call(bar.querySelectorAll('button'));bar.hidden=false;
-function show(l){s.forEach(function(x){x.hidden=x.dataset.lang!==l});b.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.pick===l)})}
-var n=(navigator.language||'es').slice(0,2).toLowerCase(),l=s.map(function(x){return x.dataset.lang});
-show(l.indexOf(n)>-1?n:l[0]);b.forEach(function(x){x.addEventListener('click',function(){show(x.dataset.pick)})});})();
+  (function () {
+    var aviso = document.getElementById('aviso-programa');
+    var texto = document.getElementById('aviso-texto');
+    document.querySelectorAll('[data-aviso]').forEach(function (boton) {
+      boton.addEventListener('click', function () {
+        texto.textContent = boton.dataset.aviso;
+        aviso.dataset.tono = boton.dataset.tono;
+        aviso.querySelector('img').src = boton.dataset.sticker;
+        if (aviso.showModal) aviso.showModal(); else aviso.setAttribute('open', '');
+      });
+    });
+    // Cerrar al tocar fuera del recuadro
+    aviso.addEventListener('click', function (e) {
+      if (e.target === aviso) aviso.close();
+    });
+  })();
+</script>
+
+<script>window.TEXTOS={"cs": {"fecha": "20.–24. ledna 2027", "lema": "Panama, tradice, která spojuje svět", "enlaces": "Odkazy", "edicion": "Ročník 2027", "programa": "Program 2027", "programa_nota": "Od středy 20. do neděle 24. ledna", "perdido": "Ztratili jste se?", "perdido_nota": "Průvodci, linka 911 a mapy", "fotos": "Fotky", "fotos_nota": "Galerie festivalu", "pronto": "Již brzy", "entendido": "Rozumím", "web": "Oficiální web:", "aviso_programa": "Program 2027 bude k dispozici již brzy.", "aviso_fotos": "Fotky z festivalu budou k dispozici již brzy."}, "en": {"fecha": "20–24 January 2027", "lema": "Panama, a tradition that unites the world", "enlaces": "Links", "edicion": "2027 Edition", "programa": "2027 Program", "programa_nota": "Wednesday 20 to Sunday 24 January", "perdido": "Are you lost?", "perdido_nota": "Guides, 911 and maps", "fotos": "Photos", "fotos_nota": "Festival gallery", "pronto": "Coming soon", "entendido": "Got it", "web": "Official website:", "aviso_programa": "The 2027 program will be available very soon.", "aviso_fotos": "The festival photos will be available very soon."}};
+(function(){var K='festival-idioma',d=document,L=['es','cs','en'],T=window.TEXTOS||{},todos=function(q){return [].slice.call(d.querySelectorAll(q))};
+var s=todos('[data-lang]'),b=todos('[data-pick]'),t=todos('[data-t]'),a=todos('[data-t-aviso]');
+t.forEach(function(x){x.textoEs=x.textContent});a.forEach(function(x){x.avisoEs=x.dataset.aviso});
+function dice(l,k,es){return (T[l]&&T[l][k])||es}
+function show(l){d.documentElement.lang=l;s.forEach(function(x){x.hidden=x.dataset.lang!==l});
+b.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.pick===l)});
+t.forEach(function(x){x.textContent=dice(l,x.dataset.t,x.textoEs)});a.forEach(function(x){x.dataset.aviso=dice(l,x.dataset.tAviso,x.avisoEs)})}
+function actual(){var l;try{l=localStorage.getItem(K)}catch(e){}
+if(L.indexOf(l)<0)l=(navigator.language||'es').slice(0,2).toLowerCase();return L.indexOf(l)<0?'es':l}
+b.forEach(function(x){x.addEventListener('click',function(){try{localStorage.setItem(K,x.dataset.pick)}catch(e){}show(x.dataset.pick)})});
+window.addEventListener('pageshow',function(e){if(e.persisted)show(actual())});
+d.getElementById('langs').hidden=false;show(actual())})();
 </script>
 </body>
 </html>
