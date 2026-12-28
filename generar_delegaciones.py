@@ -7,6 +7,8 @@ Uso:
 También crea la parte de delegaciones internacionales:
     internacionales/index.html           copia de la portada (index.html) sin el conteo y con el botón "¿Te perdiste?"
     internacionales/perdidos/index.html  los guías de todos los países, el 911 y los mapas
+    internacionales/programa/index.html  el programa en tres idiomas
+Y programa/index.html, el mismo programa en español para la portada (los datos salen de programa.py).
 No se enlazan desde la principal ni se nombran en robots.txt (nombrarlas ahí las delataría).
 Si cambia index.html, hay que volver a correr este programa para que la copia quede igual.
 
@@ -18,6 +20,8 @@ from pathlib import Path
 from urllib.parse import quote
 
 import segno
+
+import programa
 
 RAIZ = Path(__file__).parent
 DATOS = RAIZ / "delegaciones.json"
@@ -163,7 +167,7 @@ t.forEach(function(x){x.textoEs=x.textContent});a.forEach(function(x){x.avisoEs=
 function dice(l,k,es){return (T[l]&&T[l][k])||es}
 function show(l){d.documentElement.lang=l;s.forEach(function(x){x.hidden=x.dataset.lang!==l});
 b.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.pick===l)});
-t.forEach(function(x){x.textContent=dice(l,x.dataset.t,x.textoEs)});a.forEach(function(x){x.dataset.aviso=dice(l,x.dataset.tAviso,x.avisoEs)})}
+t.forEach(function(x){x.textContent=dice(l,x.dataset.t||x.textoEs,x.textoEs)});a.forEach(function(x){x.dataset.aviso=dice(l,x.dataset.tAviso,x.avisoEs)})}
 function actual(){var l;try{l=localStorage.getItem(K)}catch(e){}
 if(L.indexOf(l)<0)l=(navigator.language||'es').slice(0,2).toLowerCase();return L.indexOf(l)<0?'es':l}
 b.forEach(function(x){x.addEventListener('click',function(){try{localStorage.setItem(K,x.dataset.pick)}catch(e){}show(x.dataset.pick)})});
@@ -188,7 +192,6 @@ PORTADA = {
     "web": ("Web oficial:", "Oficiální web:", "Official website:"),
 }
 AVISOS_PORTADA = {
-    "aviso_programa": ("El programa 2027 estará disponible muy pronto.", "Program 2027 bude k dispozici již brzy.", "The 2027 program will be available very soon."),
     "aviso_fotos": ("Las fotos del festival estarán disponibles muy pronto.", "Fotky z festivalu budou k dispozici již brzy.", "The festival photos will be available very soon."),
 }
 CSS_PORTADA = """  /* Selector de idioma */
@@ -427,7 +430,14 @@ def main():
     (carpeta / "perdidos").mkdir(parents=True, exist_ok=True)
     (carpeta / "index.html").write_text(portada_internacional(), encoding="utf-8")
     (carpeta / "perdidos" / "index.html").write_text(pagina_internacional(datos["paises"]), encoding="utf-8")
+    (carpeta / "programa").mkdir(exist_ok=True)
+    (destino / "programa").mkdir(exist_ok=True)
+    (destino / "programa" / "index.html").write_text(programa.pagina(IC_VOLVER)[0], encoding="utf-8")
+    prog, sin_traducir = programa.pagina(IC_VOLVER, selector_idiomas(["es", "cs", "en"]), JS_INTL)
+    (carpeta / "programa" / "index.html").write_text(prog, encoding="utf-8")
+    avisos += sin_traducir
     print(f"{'todos':10} {base}/internacionales/")
+    print(f"{'programa':10} {base}/programa/")
     for p in datos["paises"]:
         for n, g in enumerate(p["guias"], 1):
             if not g.get("telefono"):

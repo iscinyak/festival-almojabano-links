@@ -1,0 +1,464 @@
+{
+ "titulo": "Cronograma",
+ "intro": "Del 14 al 19 de enero de 2027, actividades previas en Chiriquí. Del 20 al 24, el festival en el Recinto del Almojábano, Dolega.",
+ "tramos": [
+  {
+   "titulo": "Antes del festival",
+   "dias": [
+    {
+     "id": "jue14",
+     "fecha": "2027-01-14",
+     "corto": "Jue",
+     "n": "14",
+     "dia": "Jueves",
+     "resumen": "Bienvenida a las delegaciones",
+     "eventos": [
+      {
+       "hora": "8:00 am",
+       "iso": "2027-01-14T08:00-05:00",
+       "titulo": "Salida Santiago - David",
+       "etiqueta": null,
+       "detalle": "",
+       "bases": ""
+      },
+      {
+       "hora": "12:00 md",
+       "iso": "2027-01-14T12:00-05:00",
+       "titulo": "Bienvenida",
+       "etiqueta": null,
+       "detalle": "Federal Mall, David",
+       "bases": ""
+      },
+      {
+       "hora": "6:00 pm",
+       "iso": "2027-01-14T18:00-05:00",
+       "titulo": "Almojábano en tu ciudad: Boquete",
+       "etiqueta": null,
+       "detalle": "Feria de Boquete",
+       "bases": ""
+      }
+     ]
+    },
+    {
+     "id": "vie15",
+     "fecha": "2027-01-15",
+     "corto": "Vie",
+     "n": "15",
+     "dia": "Viernes",
+     "resumen": "Rueda de prensa y Almojábano en tu ciudad",
+     "eventos": [
+      {
+       "hora": "9:00 am",
+       "iso": "2027-01-15T09:00-05:00",
+       "titulo": "Espectáculo Sonrisas y Tradición",
+       "etiqueta": null,
+       "detalle": "Jornada cultural en el Hospital Obaldía",
+       "bases": ""
+      },
+      {
+       "hora": "9:00 am",
+       "iso": "2027-01-15T09:00-05:00",
+       "titulo": "Rueda de Prensa",
+       "etiqueta": null,
+       "detalle": "Hotel Hampton by Hilton David",
+       "bases": ""
+      },
+      {
+       "hora": "11:30 am",
+       "iso": "2027-01-15T11:30-05:00",
+       "titulo": "Coffee Party",
+       "etiqueta": [
+        "privado",
+        "Privado"
+       ],
+       "detalle": "Hotel Coffee Estate Inn, Boquete",
+       "bases": ""
+      },
+      {
+       "hora": "7:30 pm",
+       "iso": "2027-01-15T19:30-05:00",
+       "titulo": "Almojábano en tu ciudad: David",
+       "etiqueta": null,
+       "detalle": "Parque Metropolitano PAMEDA",
+       "bases": ""
+      }
+     ]
+    },
+    {
+     "id": "sab16",
+     "fecha": "2027-01-16",
+     "corto": "Sáb",
+     "n": "16",
+     "dia": "Sábado",
+     "resumen": "Día Familiar y Sabores y Tradiciones",
+     "eventos": [
+      {
+       "hora": "10:00 am",
+       "iso": "2027-01-16T10:00-05:00",
+       "titulo": "Día Familiar",
+       "etiqueta": null,
+       "detalle": "Piscinas Don Toño",
+       "bases": ""
+      },
+      {
+       "hora": "7:00 pm",
+       "iso": "2027-01-16T19:00-05:00",
+       "titulo": "Sabores y Tradiciones",
+       "etiqueta": null,
+       "detalle": "Encuentro cultural y gastronómico. México en el Hotel Ciudad de David, República Checa en el Hotel Aranjuez y Perú en el Hotel Hampton by Hilton David",
+       "bases": ""
+      }
+     ]
+    },
+    {
+     "id": "dom17",
+     "fecha": "2027-01-17",
+     "corto": "Dom",
+     "n": "17",
+     "dia": "Domingo",
+     "resumen": "Misa por la paz y foto oficial",
+     "eventos": [
+      {
+       "hora": "8:30 am",
+       "iso": "2027-01-17T08:30-05:00",
+       "titulo": "Misa por la paz",
+       "etiqueta": null,
+       "detalle": "Parroquia San Francisco de Asís",
+       "bases": ""
+      },
+      {
+       "hora": "10:00 am",
+       "iso": "2027-01-17T10:00-05:00",
+       "titulo": "Foto Oficial del Festival",
+       "etiqueta": null,
+       "detalle": "Plaza de Dolega",
+       "bases": ""
+      },
+      {
+       "hora": "2:00 pm",
+       "iso": "2027-01-17T14:00-05:00",
+       "titulo": "Almojábano en tu ciudad: Boquete",
+       "etiqueta": null,
+       "detalle": "Feria de Boquete",
+       "bases": ""
+      },
+      {
+       "hora": "7:00 pm",
+       "iso": "2027-01-17T19:00-05:00",
+       "titulo": "Almojábano en tu ciudad: Dos Ríos",
+       "etiqueta": null,
+       "detalle": "Cancha de Dos Ríos",
+       "bases": ""
+      }
+     ]
+    },
+    {
+     "id": "lun18",
+     "fecha": "2027-01-18",
+     "corto": "Lun",
+     "n": "18",
+     "dia": "Lunes",
+     "resumen": "Siembra de árbol y Almojábano en tu ciudad",
+     "eventos": [
+      {
+       "hora": "9:30 am",
+       "iso": "2027-01-18T09:30-05:00",
+       "titulo": "Concejo Municipal de Dolega",
+       "etiqueta": null,
+       "detalle": "Dolega",
+       "bases": ""
+      },
+      {
+       "hora": "10:00 am",
+       "iso": "2027-01-18T10:00-05:00",
+       "titulo": "Siembra de Árbol",
+       "etiqueta": null,
+       "detalle": "Dolega",
+       "bases": ""
+      },
+      {
+       "hora": "7:00 pm",
+       "iso": "2027-01-18T19:00-05:00",
+       "titulo": "Almojábano en tu ciudad: San Lorenzo",
+       "etiqueta": null,
+       "detalle": "Parque de San Lorenzo",
+       "bases": ""
+      }
+     ]
+    },
+    {
+     "id": "mar19",
+     "fecha": "2027-01-19",
+     "corto": "Mar",
+     "n": "19",
+     "dia": "Martes",
+     "resumen": "Almojábano Kids, taller y ensayos",
+     "eventos": [
+      {
+       "hora": "9:30 am",
+       "iso": "2027-01-19T09:30-05:00",
+       "titulo": "Almojábano Kids",
+       "etiqueta": null,
+       "detalle": "Actividad infantil en el Colegio San Agustín",
+       "bases": ""
+      },
+      {
+       "hora": "1:00 pm",
+       "iso": "2027-01-19T13:00-05:00",
+       "titulo": "Prueba de sonido",
+       "etiqueta": null,
+       "detalle": "Recinto del Festival",
+       "bases": ""
+      },
+      {
+       "hora": "3:00 pm",
+       "iso": "2027-01-19T15:00-05:00",
+       "titulo": "Taller de Arte",
+       "etiqueta": null,
+       "detalle": "Recinto del Festival",
+       "bases": ""
+      },
+      {
+       "hora": "4:00 pm",
+       "iso": "2027-01-19T16:00-05:00",
+       "titulo": "Ensayo por país",
+       "etiqueta": null,
+       "detalle": "Recinto del Festival",
+       "bases": ""
+      },
+      {
+       "hora": "6:00 pm",
+       "iso": "2027-01-19T18:00-05:00",
+       "titulo": "Ensayo Opening",
+       "etiqueta": null,
+       "detalle": "Recinto del Festival",
+       "bases": ""
+      },
+      {
+       "hora": "8:00 pm",
+       "iso": "2027-01-19T20:00-05:00",
+       "titulo": "Fiesta de Disfraces",
+       "etiqueta": null,
+       "detalle": "Restaurante ¾",
+       "bases": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "El festival",
+   "dias": [
+    {
+     "id": "mie20",
+     "fecha": "2027-01-20",
+     "corto": "Mié",
+     "n": "20",
+     "dia": "Miércoles",
+     "resumen": "Inauguración y presentaciones folklóricas",
+     "eventos": [
+      {
+       "hora": "7:00 pm",
+       "iso": "2027-01-20T19:00-05:00",
+       "titulo": "Opening",
+       "etiqueta": null,
+       "detalle": "",
+       "bases": ""
+      },
+      {
+       "hora": "7:10 pm",
+       "iso": "2027-01-20T19:10-05:00",
+       "titulo": "Acto de Coronación",
+       "etiqueta": null,
+       "detalle": "",
+       "bases": ""
+      },
+      {
+       "hora": "8:00 pm",
+       "iso": "2027-01-20T20:00-05:00",
+       "titulo": "Espectáculo Folklórico Internacional",
+       "etiqueta": null,
+       "detalle": "",
+       "bases": ""
+      }
+     ]
+    },
+    {
+     "id": "jue21",
+     "fecha": "2027-01-21",
+     "corto": "Jue",
+     "n": "21",
+     "dia": "Jueves",
+     "resumen": "Concursos y presentación de grupos de Chiriquí",
+     "eventos": [
+      {
+       "hora": "5:00 pm",
+       "iso": "2027-01-21T17:00-05:00",
+       "titulo": "Presentación de Grupos de Chiriquí",
+       "etiqueta": null,
+       "detalle": "",
+       "bases": ""
+      },
+      {
+       "hora": "7:30 pm",
+       "iso": "2027-01-21T19:30-05:00",
+       "titulo": "Concurso de Pollera Infantil",
+       "etiqueta": null,
+       "detalle": "En honor a la Maestra Beatriz de Ureta",
+       "bases": "https://www.festivaldelalmojabano.com/concursos#c-pollera-infantil"
+      },
+      {
+       "hora": "8:00 pm",
+       "iso": "2027-01-21T20:00-05:00",
+       "titulo": "Concurso de Basquiña Chiricana",
+       "etiqueta": null,
+       "detalle": "Juvenil y adulto. En honor a la Maestra Edith Guillén",
+       "bases": "https://www.festivaldelalmojabano.com/concursos#c-basquina"
+      }
+     ]
+    },
+    {
+     "id": "vie22",
+     "fecha": "2027-01-22",
+     "corto": "Vie",
+     "n": "22",
+     "dia": "Viernes",
+     "resumen": "Concursos y presentaciones folklóricas",
+     "eventos": [
+      {
+       "hora": "4:00 pm",
+       "iso": "2027-01-22T16:00-05:00",
+       "titulo": "Concurso de Tambor Infantil",
+       "etiqueta": null,
+       "detalle": "En honor al Profesor Andy Almengor",
+       "bases": "https://www.festivaldelalmojabano.com/concursos#c-tambor-infantil"
+      },
+      {
+       "hora": "5:00 pm",
+       "iso": "2027-01-22T17:00-05:00",
+       "titulo": "Concurso de Tambor Adulto",
+       "etiqueta": null,
+       "detalle": "En honor al Profesor Brígido Sánchez",
+       "bases": "https://www.festivaldelalmojabano.com/concursos#c-tambor-adulto"
+      },
+      {
+       "hora": "7:00 pm",
+       "iso": "2027-01-22T19:00-05:00",
+       "titulo": "Concurso de Cumbia Popular Cantada",
+       "etiqueta": null,
+       "detalle": "Adulto. En honor a la Profesora Zully Quiroz",
+       "bases": "https://www.festivaldelalmojabano.com/concursos#c-cumbia"
+      },
+      {
+       "hora": "8:30 pm",
+       "iso": "2027-01-22T20:30-05:00",
+       "titulo": "Concurso de Acordeón",
+       "etiqueta": null,
+       "detalle": "Adulto. En honor al Maestro Rubén Darío Martínez",
+       "bases": "https://www.festivaldelalmojabano.com/concursos#c-acordeon"
+      }
+     ]
+    },
+    {
+     "id": "sab23",
+     "fecha": "2027-01-23",
+     "corto": "Sáb",
+     "n": "23",
+     "dia": "Sábado",
+     "resumen": "Concurso de pollera y grupos nacionales",
+     "eventos": [
+      {
+       "hora": "5:00 pm",
+       "iso": "2027-01-23T17:00-05:00",
+       "titulo": "Presentación de Grupos Nacionales",
+       "etiqueta": null,
+       "detalle": "",
+       "bases": ""
+      },
+      {
+       "hora": "7:00 pm",
+       "iso": "2027-01-23T19:00-05:00",
+       "titulo": "Exalumnos Academia José Corella",
+       "etiqueta": null,
+       "detalle": "Opening, en vivo por SERTV",
+       "bases": ""
+      },
+      {
+       "hora": "9:30 pm",
+       "iso": "2027-01-23T21:30-05:00",
+       "titulo": "Concurso de Pollera Adulto",
+       "etiqueta": null,
+       "detalle": "En honor a la Maestra Aura Maritza de Palacios",
+       "bases": "https://www.festivaldelalmojabano.com/concursos#c-pollera-adulta"
+      }
+     ]
+    },
+    {
+     "id": "dom24",
+     "fecha": "2027-01-24",
+     "corto": "Dom",
+     "n": "24",
+     "dia": "Domingo",
+     "resumen": "Desfile de carretas y clausura",
+     "eventos": [
+      {
+       "hora": "12:30 am",
+       "iso": "2027-01-24T00:30-05:00",
+       "titulo": "Tuna de la Madrugada",
+       "etiqueta": null,
+       "detalle": "En la madrugada del sábado al domingo",
+       "bases": ""
+      },
+      {
+       "hora": "3:00 pm",
+       "iso": "2027-01-24T15:00-05:00",
+       "titulo": "Desfile de Carretas",
+       "etiqueta": null,
+       "detalle": "",
+       "bases": ""
+      },
+      {
+       "hora": "5:00 pm",
+       "iso": "2027-01-24T17:00-05:00",
+       "titulo": "Cantadera",
+       "etiqueta": null,
+       "detalle": "Portal Tipiquero",
+       "bases": ""
+      },
+      {
+       "hora": "7:00 pm",
+       "iso": "2027-01-24T19:00-05:00",
+       "titulo": "Osvaldo Ayala",
+       "etiqueta": [
+        "gratis",
+        "Gratis"
+       ],
+       "detalle": "Portal Tipiquero",
+       "bases": ""
+      },
+      {
+       "hora": "7:00 pm",
+       "iso": "2027-01-24T19:00-05:00",
+       "titulo": "Clausura del Festival",
+       "etiqueta": null,
+       "detalle": "",
+       "bases": ""
+      },
+      {
+       "hora": "8:00 pm",
+       "iso": "2027-01-24T20:00-05:00",
+       "titulo": "Show de Fuegos Artificiales",
+       "etiqueta": null,
+       "detalle": "",
+       "bases": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "notas": [
+  "Los eventos con la etiqueta Privado no están abiertos al público.",
+  "La programación está sujeta a cambios por parte de la organización."
+ ]
+}

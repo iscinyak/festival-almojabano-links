@@ -4,3 +4,5 @@ festival-almojabano-guia-de-estilo.svg
 .claude/
 _demo/
 qr-delegaciones/
+
+__pycache__/

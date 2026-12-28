@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Programa 2027 · Festival del Almojábano</title>
+<meta name="description" content="Del 14 al 19 de enero de 2027, actividades previas en Chiriquí. Del 20 al 24, el festival en el Recinto del Almojábano, Dolega.">
+<link rel="canonical" href="https://www.festivaldelalmojabano.com/cronograma">
+<meta name="theme-color" content="#ffb000">
+<link rel="icon" href="https://www.festivaldelalmojabano.com/web/image/327-110a257a/festival-favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Rubik+Spray+Paint&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#ffb000;--sun:#ffc21a;--orange:#f07a1a;--coral:#e8545e;--purple:#9e328a;--violet:#6d3fa0;--teal:#0f7f8f;--ink:#1d1020;--r:22px;
+--f-display:"Rubik Spray Paint","Arial Black",Impact,sans-serif;--f-text:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;--ease-out:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:92px}
+body{font:500 1.0625rem/1.45 var(--f-text);color:var(--ink);background:#23733b}
+.wrap{width:min(100% - 40px,1200px);margin-inline:auto}
+.f-h2{font:400 clamp(2.2rem,5.4vw,4.6rem)/.95 var(--f-display);text-transform:uppercase}
+.phero{position:relative;overflow:clip;padding:max(20px,env(safe-area-inset-top)) 0 clamp(72px,9vw,104px);background:linear-gradient(180deg,var(--gold) 0%,var(--sun) 50%,var(--orange) 100%)}
+.phero .wrap{position:relative;z-index:2}
+.phero h1{margin-top:clamp(88px,16vw,132px);text-align:center;font:400 clamp(2.2rem,10.4vw,7.6rem)/.9 var(--f-display);text-transform:uppercase}
+.phero .f-lead{margin:24px auto 0;max-width:46ch;text-align:center;font-size:clamp(1.15rem,1.6vw,1.35rem);font-weight:600}
+.volver{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 12px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font:400 .85rem/1 var(--f-display);text-transform:uppercase}
+.volver svg{width:18px;height:18px}
+.langs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:24px}
+.langs button{border:0;border-radius:999px;padding:10px 18px;min-height:44px;background:rgba(255,255,255,.6);color:var(--ink);font:400 .85rem/1 var(--f-display);text-transform:uppercase;cursor:pointer}
+.langs button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.volver:focus-visible,.langs button:focus-visible,.pie a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.sticker{position:absolute;z-index:1;width:min(var(--w),22vw);pointer-events:none;filter:drop-shadow(0 10px 14px rgba(29,16,32,.25));rotate:var(--rot,0deg);animation:float var(--t,7s) ease-in-out infinite;animation-delay:var(--d,0s)}
+.sticker img{display:block;width:100%;height:auto}
+@keyframes float{50%{transform:translateY(-10px)}}
+.dias{position:relative;overflow:clip;color:#fff;padding-block:24px max(32px,env(safe-area-inset-bottom));background:linear-gradient(180deg,var(--orange) 0%,var(--coral) 20%,var(--purple) 40%,var(--violet) 56%,#0d86ab 74%,var(--teal) 86%,#23733b 100%)}
+.barra{position:sticky;top:calc(10px + env(safe-area-inset-top,0px));z-index:40;width:fit-content;max-width:calc(100% - 32px);margin:0 auto clamp(28px,4vw,48px);display:flex;gap:4px;padding:6px;border-radius:999px;background:var(--ink);box-shadow:0 14px 28px -12px rgba(29,16,32,.6);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+.barra::-webkit-scrollbar{display:none}
+.barra a{flex:0 0 58px;display:grid;justify-items:center;align-content:center;min-height:48px;border-radius:999px;color:#fff;text-decoration:none;font:700 .8rem/1.1 var(--f-text);transition:background-color .2s var(--ease-out),color .2s var(--ease-out)}
+.barra a:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.barra b{font:400 1.15rem/1 var(--f-display)}
+.barra a[aria-current]{background:var(--gold);color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.barra a:not([aria-current]):hover{background:rgba(255,255,255,.16)}}
+.boleto{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);position:relative;z-index:2;color:var(--ink)}
+.boleto + .boleto{margin-top:clamp(20px,2.6vw,32px)}
+.talon,.lista{--m:14px;border-radius:var(--r)}
+.talon{background:var(--ink);color:#fff;padding:clamp(24px,3vw,36px);display:grid;align-content:center;gap:14px;
+-webkit-mask:radial-gradient(var(--m) at 100% 0,#0000 96%,#000) 0 0/100% 51% no-repeat,radial-gradient(var(--m) at 100% 100%,#0000 96%,#000) 0 100%/100% 51% no-repeat;
+mask:radial-gradient(var(--m) at 100% 0,#0000 96%,#000) 0 0/100% 51% no-repeat,radial-gradient(var(--m) at 100% 100%,#0000 96%,#000) 0 100%/100% 51% no-repeat}
+.talon h3{display:grid;gap:10px;font:800 1.35rem/1 var(--f-text)}
+.talon .n{font:400 clamp(5rem,9vw,7.6rem)/.8 var(--f-display);color:var(--gold)}
+.talon p{font-weight:600;line-height:1.35;text-wrap:balance}
+.talon .hoy{justify-self:start;background:var(--gold);color:var(--ink);border-radius:999px;padding:7px 14px;font:400 .85rem/1 var(--f-display);text-transform:uppercase}
+.lista{list-style:none;background:#fff;padding:clamp(10px,1.6vw,20px) clamp(20px,3vw,40px);display:grid;align-content:center;border-left:3px dashed #d9c6de;
+-webkit-mask:radial-gradient(var(--m) at 0 0,#0000 96%,#000) 0 0/100% 51% no-repeat,radial-gradient(var(--m) at 0 100%,#0000 96%,#000) 0 100%/100% 51% no-repeat;
+mask:radial-gradient(var(--m) at 0 0,#0000 96%,#000) 0 0/100% 51% no-repeat,radial-gradient(var(--m) at 0 100%,#0000 96%,#000) 0 100%/100% 51% no-repeat}
+.lista li{display:grid;grid-template-columns:7.4rem minmax(0,1fr) auto;gap:4px 20px;align-items:center;padding-block:16px;min-height:80px}
+.lista li + li{border-top:1px solid #eadfec}
+.lista time{font:400 1.3rem/1 var(--f-display);color:var(--purple);white-space:nowrap}
+.lista h4{font:800 1.2rem/1.25 var(--f-text)}
+.lista p{font-size:1rem;line-height:1.4;color:#5a4860}
+.etiqueta{display:inline-flex;align-items:center;vertical-align:.12em;margin-left:6px;color:#fff;border-radius:999px;padding:5px 11px;font:400 .8rem/1 var(--f-display);text-transform:uppercase;white-space:nowrap}
+.gratis{background:#23733b}
+.privado{background:var(--ink);color:var(--gold)}
+.tramo{position:relative;z-index:2;text-align:center;margin:0 0 clamp(20px,2.6vw,32px)}
+.tramo-antes{color:var(--ink)}
+.boleto + .tramo{margin-top:clamp(56px,7vw,96px)}
+.ver-bases{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;box-shadow:inset 0 0 0 2px var(--purple);color:var(--purple);font-weight:800;font-size:.95rem;text-decoration:none;white-space:nowrap;transition:background-color .2s var(--ease-out),color .2s var(--ease-out)}
+.ver-bases:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){.ver-bases:hover{background:var(--purple);color:#fff}}
+.nota{margin-top:28px;text-align:center;font-weight:600}
+.pie{margin-top:28px;text-align:center;font-size:.82rem;font-weight:600}
+.pie a{color:inherit;font-weight:800;text-underline-offset:3px}
+@media (max-width:820px){
+.boleto{grid-template-columns:1fr}
+.talon{padding:24px 22px;grid-template-columns:auto 1fr;align-items:center;gap:6px 18px;
+-webkit-mask:radial-gradient(var(--m) at 0 100%,#0000 96%,#000) 0 0/51% 100% no-repeat,radial-gradient(var(--m) at 100% 100%,#0000 96%,#000) 100% 0/51% 100% no-repeat;
+mask:radial-gradient(var(--m) at 0 100%,#0000 96%,#000) 0 0/51% 100% no-repeat,radial-gradient(var(--m) at 100% 100%,#0000 96%,#000) 100% 0/51% 100% no-repeat}
+.talon h3{display:contents}
+.talon .n{font-size:4.4rem;grid-row:1/span 3}
+.talon .dia,.talon p,.talon .hoy{grid-column:2}
+.lista{border-left:0;border-top:3px dashed #d9c6de;padding:8px 22px;
+-webkit-mask:radial-gradient(var(--m) at 0 0,#0000 96%,#000) 0 0/51% 100% no-repeat,radial-gradient(var(--m) at 100% 0,#0000 96%,#000) 100% 0/51% 100% no-repeat;
+mask:radial-gradient(var(--m) at 0 0,#0000 96%,#000) 0 0/51% 100% no-repeat,radial-gradient(var(--m) at 100% 0,#0000 96%,#000) 100% 0/51% 100% no-repeat}
+}
+@media (max-width:620px){
+.lista li{grid-template-columns:1fr;gap:6px;padding-block:18px;min-height:0}
+.ver-bases{justify-self:start;margin-top:6px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sticker{animation:none}.barra a,.ver-bases{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<section class="phero">
+<figure class="sticker" style="--w:180px;left:4%;top:78px;--rot:-5deg" aria-hidden="true"><img src="https://www.festivaldelalmojabano.com/web/image/497-588fb578/festival-stickers-sombrero.webp" alt=""></figure>
+<figure class="sticker" style="--w:100px;right:6%;top:24px;--d:-3s" aria-hidden="true"><img src="https://www.festivaldelalmojabano.com/web/image/496-ae5fb9dc/festival-stickers-flor.webp" alt=""></figure>
+<figure class="sticker" style="--w:170px;right:4%;bottom:10px" aria-hidden="true"><img src="https://www.festivaldelalmojabano.com/web/image/495-1eeb9d99/festival-stickers-colibri.webp" alt=""></figure>
+<figure class="sticker" style="--w:36px;left:12%;bottom:16px;--t:4s" aria-hidden="true"><img src="https://www.festivaldelalmojabano.com/web/image/339-920d8f9a/festival-stickers-destello.svg" alt=""></figure>
+<div class="wrap">
+<a class="volver" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Volver</span></a>
+<h1>Cronograma</h1>
+<p class="f-lead">Del 14 al 19 de enero de 2027, actividades previas en Chiriquí. Del 20 al 24, el festival en el Recinto del Almojábano, Dolega.</p>
+
+</div>
+</section>
+<div class="dias">
+<nav class="barra" aria-label="Días del cronograma"><a href="#jue14"><span>Jue</span> <b>14</b></a><a href="#vie15"><span>Vie</span> <b>15</b></a><a href="#sab16"><span>Sáb</span> <b>16</b></a><a href="#dom17"><span>Dom</span> <b>17</b></a><a href="#lun18"><span>Lun</span> <b>18</b></a><a href="#mar19"><span>Mar</span> <b>19</b></a><a href="#mie20"><span>Mié</span> <b>20</b></a><a href="#jue21"><span>Jue</span> <b>21</b></a><a href="#vie22"><span>Vie</span> <b>22</b></a><a href="#sab23"><span>Sáb</span> <b>23</b></a><a href="#dom24"><span>Dom</span> <b>24</b></a></nav>
+<div class="wrap">
+<h2 class="f-h2 tramo tramo-antes">Antes del festival</h2>
+<section class="boleto" id="jue14" data-fecha="2027-01-14">
+<div class="talon"><h3><span class="n">14</span> <span class="dia">Jueves</span></h3><p>Bienvenida a las delegaciones</p></div>
+<ol class="lista">
+<li><time datetime="2027-01-14T08:00-05:00">8:00 am</time><div><h4><span>Salida Santiago - David</span></h4></div></li>
+<li><time datetime="2027-01-14T12:00-05:00">12:00 md</time><div><h4><span>Bienvenida</span></h4><p>Federal Mall, David</p></div></li>
+<li><time datetime="2027-01-14T18:00-05:00">6:00 pm</time><div><h4><span>Almojábano en tu ciudad: Boquete</span></h4><p>Feria de Boquete</p></div></li>
+</ol>
+</section>
+<section class="boleto" id="vie15" data-fecha="2027-01-15">
+<div class="talon"><h3><span class="n">15</span> <span class="dia">Viernes</span></h3><p>Rueda de prensa y Almojábano en tu ciudad</p></div>
+<ol class="lista">
+<li><time datetime="2027-01-15T09:00-05:00">9:00 am</time><div><h4><span>Espectáculo Sonrisas y Tradición</span></h4><p>Jornada cultural en el Hospital Obaldía</p></div></li>
+<li><time datetime="2027-01-15T09:00-05:00">9:00 am</time><div><h4><span>Rueda de Prensa</span></h4><p>Hotel Hampton by Hilton David</p></div></li>
+<li><time datetime="2027-01-15T11:30-05:00">11:30 am</time><div><h4><span>Coffee Party</span> <span class="etiqueta privado">Privado</span></h4><p>Hotel Coffee Estate Inn, Boquete</p></div></li>
+<li><time datetime="2027-01-15T19:30-05:00">7:30 pm</time><div><h4><span>Almojábano en tu ciudad: David</span></h4><p>Parque Metropolitano PAMEDA</p></div></li>
+</ol>
+</section>
+<section class="boleto" id="sab16" data-fecha="2027-01-16">
+<div class="talon"><h3><span class="n">16</span> <span class="dia">Sábado</span></h3><p>Día Familiar y Sabores y Tradiciones</p></div>
+<ol class="lista">
+<li><time datetime="2027-01-16T10:00-05:00">10:00 am</time><div><h4><span>Día Familiar</span></h4><p>Piscinas Don Toño</p></div></li>
+<li><time datetime="2027-01-16T19:00-05:00">7:00 pm</time><div><h4><span>Sabores y Tradiciones</span></h4><p>Encuentro cultural y gastronómico. México en el Hotel Ciudad de David, República Checa en el Hotel Aranjuez y Perú en el Hotel Hampton by Hilton David</p></div></li>
+</ol>
+</section>
+<section class="boleto" id="dom17" data-fecha="2027-01-17">
+<div class="talon"><h3><span class="n">17</span> <span class="dia">Domingo</span></h3><p>Misa por la paz y foto oficial</p></div>
+<ol class="lista">
+<li><time datetime="2027-01-17T08:30-05:00">8:30 am</time><div><h4><span>Misa por la paz</span></h4><p>Parroquia San Francisco de Asís</p></div></li>
+<li><time datetime="2027-01-17T10:00-05:00">10:00 am</time><div><h4><span>Foto Oficial del Festival</span></h4><p>Plaza de Dolega</p></div></li>
+<li><time datetime="2027-01-17T14:00-05:00">2:00 pm</time><div><h4><span>Almojábano en tu ciudad: Boquete</span></h4><p>Feria de Boquete</p></div></li>
+<li><time datetime="2027-01-17T19:00-05:00">7:00 pm</time><div><h4><span>Almojábano en tu ciudad: Dos Ríos</span></h4><p>Cancha de Dos Ríos</p></div></li>
+</ol>
+</section>
+<section class="boleto" id="lun18" data-fecha="2027-01-18">
+<div class="talon"><h3><span class="n">18</span> <span class="dia">Lunes</span></h3><p>Siembra de árbol y Almojábano en tu ciudad</p></div>
+<ol class="lista">
+<li><time datetime="2027-01-18T09:30-05:00">9:30 am</time><div><h4><span>Concejo Municipal de Dolega</span></h4><p>Dolega</p></div></li>
+<li><time datetime="2027-01-18T10:00-05:00">10:00 am</time><div><h4><span>Siembra de Árbol</span></h4><p>Dolega</p></div></li>
+<li><time datetime="2027-01-18T19:00-05:00">7:00 pm</time><div><h4><span>Almojábano en tu ciudad: San Lorenzo</span></h4><p>Parque de San Lorenzo</p></div></li>
+</ol>
+</section>
+<section class="boleto" id="mar19" data-fecha="2027-01-19">
+<div class="talon"><h3><span class="n">19</span> <span class="dia">Martes</span></h3><p>Almojábano Kids, taller y ensayos</p></div>
+<ol class="lista">
+<li><time datetime="2027-01-19T09:30-05:00">9:30 am</time><div><h4><span>Almojábano Kids</span></h4><p>Actividad infantil en el Colegio San Agustín</p></div></li>
+<li><time datetime="2027-01-19T13:00-05:00">1:00 pm</time><div><h4><span>Prueba de sonido</span></h4><p>Recinto del Festival</p></div></li>
+<li><time datetime="2027-01-19T15:00-05:00">3:00 pm</time><div><h4><span>Taller de Arte</span></h4><p>Recinto del Festival</p></div></li>
+<li><time datetime="2027-01-19T16:00-05:00">4:00 pm</time><div><h4><span>Ensayo por país</span></h4><p>Recinto del Festival</p></div></li>
+<li><time datetime="2027-01-19T18:00-05:00">6:00 pm</time><div><h4><span>Ensayo Opening</span></h4><p>Recinto del Festival</p></div></li>
+<li><time datetime="2027-01-19T20:00-05:00">8:00 pm</time><div><h4><span>Fiesta de Disfraces</span></h4><p>Restaurante ¾</p></div></li>
+</ol>
+</section>
+<h2 class="f-h2 tramo">El festival</h2>
+<section class="boleto" id="mie20" data-fecha="2027-01-20">
+<div class="talon"><h3><span class="n">20</span> <span class="dia">Miércoles</span></h3><p>Inauguración y presentaciones folklóricas</p></div>
+<ol class="lista">
+<li><time datetime="2027-01-20T19:00-05:00">7:00 pm</time><div><h4><span>Opening</span></h4></div></li>
+<li><time datetime="2027-01-20T19:10-05:00">7:10 pm</time><div><h4><span>Acto de Coronación</span></h4></div></li>
+<li><time datetime="2027-01-20T20:00-05:00">8:00 pm</time><div><h4><span>Espectáculo Folklórico Internacional</span></h4></div></li>
+</ol>
+</section>
+<section class="boleto" id="jue21" data-fecha="2027-01-21">
+<div class="talon"><h3><span class="n">21</span> <span class="dia">Jueves</span></h3><p>Concursos y presentación de grupos de Chiriquí</p></div>
+<ol class="lista">
+<li><time datetime="2027-01-21T17:00-05:00">5:00 pm</time><div><h4><span>Presentación de Grupos de Chiriquí</span></h4></div></li>
+<li><time datetime="2027-01-21T19:30-05:00">7:30 pm</time><div><h4><span>Concurso de Pollera Infantil</span></h4><p>En honor a la Maestra Beatriz de Ureta</p></div><a class="ver-bases" href="https://www.festivaldelalmojabano.com/concursos#c-pollera-infantil" target="_blank" rel="noopener" aria-label="Ver bases: Concurso de Pollera Infantil">Ver bases</a></li>
+<li><time datetime="2027-01-21T20:00-05:00">8:00 pm</time><div><h4><span>Concurso de Basquiña Chiricana</span></h4><p>Juvenil y adulto. En honor a la Maestra Edith Guillén</p></div><a class="ver-bases" href="https://www.festivaldelalmojabano.com/concursos#c-basquina" target="_blank" rel="noopener" aria-label="Ver bases: Concurso de Basquiña Chiricana">Ver bases</a></li>
+</ol>
+</section>
+<section class="boleto" id="vie22" data-fecha="2027-01-22">
+<div class="talon"><h3><span class="n">22</span> <span class="dia">Viernes</span></h3><p>Concursos y presentaciones folklóricas</p></div>
+<ol class="lista">
+<li><time datetime="2027-01-22T16:00-05:00">4:00 pm</time><div><h4><span>Concurso de Tambor Infantil</span></h4><p>En honor al Profesor Andy Almengor</p></div><a class="ver-bases" href="https://www.festivaldelalmojabano.com/concursos#c-tambor-infantil" target="_blank" rel="noopener" aria-label="Ver bases: Concurso de Tambor Infantil">Ver bases</a></li>
+<li><time datetime="2027-01-22T17:00-05:00">5:00 pm</time><div><h4><span>Concurso de Tambor Adulto</span></h4><p>En honor al Profesor Brígido Sánchez</p></div><a class="ver-bases" href="https://www.festivaldelalmojabano.com/concursos#c-tambor-adulto" target="_blank" rel="noopener" aria-label="Ver bases: Concurso de Tambor Adulto">Ver bases</a></li>
+<li><time datetime="2027-01-22T19:00-05:00">7:00 pm</time><div><h4><span>Concurso de Cumbia Popular Cantada</span></h4><p>Adulto. En honor a la Profesora Zully Quiroz</p></div><a class="ver-bases" href="https://www.festivaldelalmojabano.com/concursos#c-cumbia" target="_blank" rel="noopener" aria-label="Ver bases: Concurso de Cumbia Popular Cantada">Ver bases</a></li>
+<li><time datetime="2027-01-22T20:30-05:00">8:30 pm</time><div><h4><span>Concurso de Acordeón</span></h4><p>Adulto. En honor al Maestro Rubén Darío Martínez</p></div><a class="ver-bases" href="https://www.festivaldelalmojabano.com/concursos#c-acordeon" target="_blank" rel="noopener" aria-label="Ver bases: Concurso de Acordeón">Ver bases</a></li>
+</ol>
+</section>
+<section class="boleto" id="sab23" data-fecha="2027-01-23">
+<div class="talon"><h3><span class="n">23</span> <span class="dia">Sábado</span></h3><p>Concurso de pollera y grupos nacionales</p></div>
+<ol class="lista">
+<li><time datetime="2027-01-23T17:00-05:00">5:00 pm</time><div><h4><span>Presentación de Grupos Nacionales</span></h4></div></li>
+<li><time datetime="2027-01-23T19:00-05:00">7:00 pm</time><div><h4><span>Exalumnos Academia José Corella</span></h4><p>Opening, en vivo por SERTV</p></div></li>
+<li><time datetime="2027-01-23T21:30-05:00">9:30 pm</time><div><h4><span>Concurso de Pollera Adulto</span></h4><p>En honor a la Maestra Aura Maritza de Palacios</p></div><a class="ver-bases" href="https://www.festivaldelalmojabano.com/concursos#c-pollera-adulta" target="_blank" rel="noopener" aria-label="Ver bases: Concurso de Pollera Adulto">Ver bases</a></li>
+</ol>
+</section>
+<section class="boleto" id="dom24" data-fecha="2027-01-24">
+<div class="talon"><h3><span class="n">24</span> <span class="dia">Domingo</span></h3><p>Desfile de carretas y clausura</p></div>
+<ol class="lista">
+<li><time datetime="2027-01-24T00:30-05:00">12:30 am</time><div><h4><span>Tuna de la Madrugada</span></h4><p>En la madrugada del sábado al domingo</p></div></li>
+<li><time datetime="2027-01-24T15:00-05:00">3:00 pm</time><div><h4><span>Desfile de Carretas</span></h4></div></li>
+<li><time datetime="2027-01-24T17:00-05:00">5:00 pm</time><div><h4><span>Cantadera</span></h4><p>Portal Tipiquero</p></div></li>
+<li><time datetime="2027-01-24T19:00-05:00">7:00 pm</time><div><h4><span>Osvaldo Ayala</span> <span class="etiqueta gratis">Gratis</span></h4><p>Portal Tipiquero</p></div></li>
+<li><time datetime="2027-01-24T19:00-05:00">7:00 pm</time><div><h4><span>Clausura del Festival</span></h4></div></li>
+<li><time datetime="2027-01-24T20:00-05:00">8:00 pm</time><div><h4><span>Show de Fuegos Artificiales</span></h4></div></li>
+</ol>
+</section>
+<p class="nota"><span>Los eventos con la etiqueta Privado no están abiertos al público.</span><br><span>La programación está sujeta a cambios por parte de la organización.</span></p>
+<p class="pie"><span>Web oficial:</span> <a href="https://www.festivaldelalmojabano.com/cronograma">festivaldelalmojabano.com</a></p>
+</div>
+</div>
+</main>
+<script>
+(function(){var dias=[].slice.call(document.querySelectorAll('.boleto')),barra=document.querySelector('.barra'),ultimo=null;
+function marcar(){var linea=innerHeight*.4,actual=null;dias.forEach(function(d){if(d.getBoundingClientRect().top<=linea)actual=d});
+if(scrollY+innerHeight>document.documentElement.scrollHeight-4)actual=dias[dias.length-1];if(actual===ultimo)return;ultimo=actual;
+[].forEach.call(barra.querySelectorAll('[aria-current]'),function(a){a.removeAttribute('aria-current')});if(!actual)return;
+var a=barra.querySelector('a[href="#'+actual.id+'"]');a.setAttribute('aria-current','true');
+barra.scrollTo({left:a.offsetLeft-(barra.clientWidth-a.offsetWidth)/2,behavior:'smooth'})}
+addEventListener('scroll',marcar,{passive:true});addEventListener('resize',marcar);marcar();
+var hoy=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Panama'}).format(new Date()),talon=document.querySelector('[data-fecha="'+hoy+'"] .talon');
+if(talon){var s=document.createElement('span');s.className='hoy';s.dataset.t='';s.textContent='Hoy';talon.appendChild(s)}})();
+</script>
+</body>
+</html>

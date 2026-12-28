@@ -70,7 +70,7 @@ t.forEach(function(x){x.textoEs=x.textContent});a.forEach(function(x){x.avisoEs=
 function dice(l,k,es){return (T[l]&&T[l][k])||es}
 function show(l){d.documentElement.lang=l;s.forEach(function(x){x.hidden=x.dataset.lang!==l});
 b.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.pick===l)});
-t.forEach(function(x){x.textContent=dice(l,x.dataset.t,x.textoEs)});a.forEach(function(x){x.dataset.aviso=dice(l,x.dataset.tAviso,x.avisoEs)})}
+t.forEach(function(x){x.textContent=dice(l,x.dataset.t||x.textoEs,x.textoEs)});a.forEach(function(x){x.dataset.aviso=dice(l,x.dataset.tAviso,x.avisoEs)})}
 function actual(){var l;try{l=localStorage.getItem(K)}catch(e){}
 if(L.indexOf(l)<0)l=(navigator.language||'es').slice(0,2).toLowerCase();return L.indexOf(l)<0?'es':l}
 b.forEach(function(x){x.addEventListener('click',function(){try{localStorage.setItem(K,x.dataset.pick)}catch(e){}show(x.dataset.pick)})});

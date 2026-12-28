@@ -380,10 +380,10 @@
 
   <ul class="links">
     <li>
-      <button class="btn btn-ink" type="button" aria-haspopup="dialog" data-t-aviso="aviso_programa" data-aviso="El programa 2027 estará disponible muy pronto." data-tono="programa" data-sticker="https://www.festivaldelalmojabano.com/web/image/495-1eeb9d99/festival-stickers-colibri.webp">
+      <a class="btn btn-ink" href="programa/">
         <div><strong data-t="programa">Programa 2027</strong><span data-t="programa_nota">Del miércoles 20 al domingo 24 de enero</span></div>
         <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i>
-      </button>
+      </a>
     </li>
     <li>
       <a class="btn" href="perdidos/">
@@ -447,14 +447,14 @@
   })();
 </script>
 
-<script>window.TEXTOS={"cs": {"fecha": "20.–24. ledna 2027", "lema": "Panama, tradice, která spojuje svět", "enlaces": "Odkazy", "edicion": "Ročník 2027", "programa": "Program 2027", "programa_nota": "Od středy 20. do neděle 24. ledna", "perdido": "Ztratili jste se?", "perdido_nota": "Průvodci, linka 911 a mapy", "fotos": "Fotky", "fotos_nota": "Galerie festivalu", "pronto": "Již brzy", "entendido": "Rozumím", "web": "Oficiální web:", "aviso_programa": "Program 2027 bude k dispozici již brzy.", "aviso_fotos": "Fotky z festivalu budou k dispozici již brzy."}, "en": {"fecha": "20–24 January 2027", "lema": "Panama, a tradition that unites the world", "enlaces": "Links", "edicion": "2027 Edition", "programa": "2027 Program", "programa_nota": "Wednesday 20 to Sunday 24 January", "perdido": "Are you lost?", "perdido_nota": "Guides, 911 and maps", "fotos": "Photos", "fotos_nota": "Festival gallery", "pronto": "Coming soon", "entendido": "Got it", "web": "Official website:", "aviso_programa": "The 2027 program will be available very soon.", "aviso_fotos": "The festival photos will be available very soon."}};
+<script>window.TEXTOS={"cs": {"fecha": "20.–24. ledna 2027", "lema": "Panama, tradice, která spojuje svět", "enlaces": "Odkazy", "edicion": "Ročník 2027", "programa": "Program 2027", "programa_nota": "Od středy 20. do neděle 24. ledna", "perdido": "Ztratili jste se?", "perdido_nota": "Průvodci, linka 911 a mapy", "fotos": "Fotky", "fotos_nota": "Galerie festivalu", "pronto": "Již brzy", "entendido": "Rozumím", "web": "Oficiální web:", "aviso_fotos": "Fotky z festivalu budou k dispozici již brzy."}, "en": {"fecha": "20–24 January 2027", "lema": "Panama, a tradition that unites the world", "enlaces": "Links", "edicion": "2027 Edition", "programa": "2027 Program", "programa_nota": "Wednesday 20 to Sunday 24 January", "perdido": "Are you lost?", "perdido_nota": "Guides, 911 and maps", "fotos": "Photos", "fotos_nota": "Festival gallery", "pronto": "Coming soon", "entendido": "Got it", "web": "Official website:", "aviso_fotos": "The festival photos will be available very soon."}};
 (function(){var K='festival-idioma',d=document,L=['es','cs','en'],T=window.TEXTOS||{},todos=function(q){return [].slice.call(d.querySelectorAll(q))};
 var s=todos('[data-lang]'),b=todos('[data-pick]'),t=todos('[data-t]'),a=todos('[data-t-aviso]');
 t.forEach(function(x){x.textoEs=x.textContent});a.forEach(function(x){x.avisoEs=x.dataset.aviso});
 function dice(l,k,es){return (T[l]&&T[l][k])||es}
 function show(l){d.documentElement.lang=l;s.forEach(function(x){x.hidden=x.dataset.lang!==l});
 b.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.pick===l)});
-t.forEach(function(x){x.textContent=dice(l,x.dataset.t,x.textoEs)});a.forEach(function(x){x.dataset.aviso=dice(l,x.dataset.tAviso,x.avisoEs)})}
+t.forEach(function(x){x.textContent=dice(l,x.dataset.t||x.textoEs,x.textoEs)});a.forEach(function(x){x.dataset.aviso=dice(l,x.dataset.tAviso,x.avisoEs)})}
 function actual(){var l;try{l=localStorage.getItem(K)}catch(e){}
 if(L.indexOf(l)<0)l=(navigator.language||'es').slice(0,2).toLowerCase();return L.indexOf(l)<0?'es':l}
 b.forEach(function(x){x.addEventListener('click',function(){try{localStorage.setItem(K,x.dataset.pick)}catch(e){}show(x.dataset.pick)})});
