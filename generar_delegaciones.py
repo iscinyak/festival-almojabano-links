@@ -4,6 +4,9 @@ Uso:
     python generar_delegaciones.py            # lee delegaciones.json y crea d/<pais>-<clave>/index.html
     python generar_delegaciones.py --demo DIR # misma cosa con datos de ejemplo, escrita en DIR (para probar el diseño)
 
+También crea internacionales/index.html: una sola página con los guías de todos los países, el 911 y los mapas.
+Esa página no se enlaza desde la principal ni se nombra en robots.txt (nombrarla ahí la delataría).
+
 Las páginas no llevan nombres ni documentos de las personas: solo hotel, teléfonos y emergencias.
 La carpeta de cada país lleva una clave aleatoria para que el link no se pueda adivinar.
 """
@@ -34,6 +37,9 @@ T = {
         "emergencia": "Emergencias en Panamá",
         "llamar_911": "Llamar al 911",
         "fechas": "Festival del 20 al 24 de enero de 2027",
+        "intl_texto": "Esta persona viene con una delegación internacional del Festival Folclórico Internacional del Almojábano. "
+                      "Busca su país y llama a uno de sus guías. ¡Gracias!",
+        "guia": "Guía", "guias": "Guías · {pais}",
     },
     "cs": {
         "nombre": "Čeština",
@@ -51,6 +57,9 @@ T = {
         "emergencia": "Tísňová linka v Panamě",
         "llamar_911": "Zavolat 911",
         "fechas": "Festival 20.–24. ledna 2027",
+        "intl_texto": "Najděte svou zemi a zavolejte jednomu ze svých průvodců. "
+                      "Tuto stránku můžete ukázat komukoli, kdo vám může pomoci.",
+        "guia": "Průvodce", "guias": "Průvodci · {pais}",
     },
     "en": {
         "nombre": "English",
@@ -68,10 +77,16 @@ T = {
         "emergencia": "Emergencies in Panama",
         "llamar_911": "Call 911",
         "fechas": "Festival: 20–24 January 2027",
+        "intl_texto": "Find your country and call one of your guides. "
+                      "You can show this page to anyone who can help you.",
+        "guia": "Guide", "guias": "Guides · {pais}",
     },
 }
 
 SEDE_MAPA = "https://www.google.com/maps/search/?api=1&query=" + quote("Recinto del Almojábano, Dolega, Chiriquí, Panamá")
+# Mapas a la vista en la página de internacionales, por coordenadas para que el punto rojo sea siempre el mismo.
+MAPA_FUNDACION = "8.501132,-82.4258346"  # "Academia Folk. Jose Corella" en Google Maps
+MAPA_SEDE = "8.5645042,-82.4141281"  # "Festival del Almojabano" en Google Maps
 LOGO = "https://www.festivaldelalmojabano.com/web/image/334-0d83a8a4/festival-logo-centro.svg"
 
 IC_TEL = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
@@ -114,6 +129,12 @@ section[hidden]{display:none}
 .ejemplo{margin:0 0 14px;padding:10px 16px;border-radius:14px;background:var(--ink);color:#fff;text-align:center;font:400 .85rem/1.2 var(--f-display);text-transform:uppercase}
 .foot{margin:22px 0 0;text-align:center;color:#fff;font-size:.8rem;font-weight:600}
 @media (prefers-reduced-motion:reduce){.btn{transition:none}}
+"""
+
+CSS_INTL = """
+.card .pais{margin:26px 0 10px;font:400 1.15rem/1.1 var(--f-display);text-transform:uppercase;color:var(--ink)}
+.card .sos{margin-top:26px}
+.mapa{display:block;width:100%;height:240px;margin:0 0 14px;border:0;border-radius:18px;background:#fff}
 """
 
 JS = """
@@ -172,21 +193,71 @@ def bloque(lang, pais, comite_tel, jefe, hotel):
     return "".join(partes)
 
 
+def selector_idiomas(idiomas):
+    if len(idiomas) < 2:
+        return ""
+    botones = "".join(f'<button type="button" data-pick="{l}" aria-pressed="false">{e(T[l]["nombre"])}</button>' for l in idiomas)
+    return f'<div class="langs" id="langs" hidden>{botones}</div>'
+
+
 def pagina(pais, comite_tel, ejemplo=False):
     idiomas = pais["idiomas"]
     nombre_es = pais["nombre"]["es"]
-    selector = ""
-    if len(idiomas) > 1:
-        botones = "".join(f'<button type="button" data-pick="{l}" aria-pressed="false">{e(T[l]["nombre"])}</button>' for l in idiomas)
-        selector = f'<div class="langs" id="langs" hidden>{botones}</div>'
     bloques = "".join(bloque(l, pais, comite_tel, pais.get("jefe", {}), pais.get("hotel", {})) for l in idiomas)
+    return documento(f"Delegación {nombre_es}", T["es"]["etiqueta"].format(pais=nombre_es), idiomas, bloques, ejemplo)
+
+
+def por_idioma(idiomas, texto):
+    """El mismo texto en cada idioma; el selector deja a la vista solo uno."""
+    return "".join(f'<span data-lang="{l}" lang="{l}"{"" if n == 0 else " hidden"}>{e(texto(T[l]))}</span>' for n, l in enumerate(idiomas))
+
+
+def tarjeta_mapa(idiomas, titulo, nota, coords, enlace):
+    """Va fuera de las secciones de idioma: un mapa de Google que empieza oculto se queda a medias, sin el punto rojo."""
+    src = f"https://www.google.com/maps?q={coords}&z=15&hl={idiomas[0]}&output=embed"
+    nombre = titulo(T[idiomas[0]])
+    nota_html = f"<p>{por_idioma(idiomas, nota)}</p>" if nota else ""
+    abrir = por_idioma(idiomas, lambda t: t["mapa"])
+    return (f'<div class="card"><h2>{por_idioma(idiomas, titulo)}</h2>{nota_html}'
+            f'<iframe class="mapa" src="{e(src)}" title="{e(nombre)}" loading="lazy" allowfullscreen></iframe>'
+            f'<div class="btns"><a class="btn" href="{e(enlace)}"><span><strong>{abrir}</strong></span><i>{IC_PIN}</i></a></div></div>')
+
+
+def bloque_internacional(lang, paises):
+    t = T[lang]
+    grupos = ""
+    for p in paises:
+        botones = "".join(
+            boton(tel(g["telefono"]), IC_TEL, g.get("nombre") or t["guia"], g["telefono"])
+            for g in p["guias"] if g.get("telefono"))
+        if botones:
+            grupos += f'<h2 class="pais">{e(t["guias"].format(pais=p["nombre"].get(lang) or p["nombre"]["es"]))}</h2><div class="btns">{botones}</div>'
+    sos = boton("tel:911", IC_TEL, t["llamar_911"], t["emergencia"], "btn-sos")
+    return (f'<section data-lang="{lang}" lang="{lang}">'
+            f'<div class="card"><h1>{e(t["titulo"])}</h1><p>{e(t["intl_texto"])}</p>{grupos}'
+            f'<div class="btns sos">{sos}</div></div></section>')
+
+
+def pagina_internacional(paises):
+    """Solo teléfonos reales: el guía que aún no tenga número no aparece (nunca se rellena con uno de ejemplo)."""
+    idiomas = ["es", "cs", "en"]
+    fundacion = paises[0]["hotel"]
+    bloques = ("".join(bloque_internacional(l, paises) for l in idiomas)
+               + tarjeta_mapa(idiomas, lambda t: fundacion["titulo"], None, MAPA_FUNDACION, fundacion["mapa"])
+               + tarjeta_mapa(idiomas, lambda t: t["sede"], lambda t: t["sede_nota"], MAPA_SEDE, SEDE_MAPA)
+               + f'<p class="fechas">{por_idioma(idiomas, lambda t: t["fechas"])}</p>')
+    return documento("Delegaciones internacionales", "Delegaciones internacionales", idiomas, bloques, False, CSS + CSS_INTL)
+
+
+def documento(titulo, etiqueta, idiomas, bloques, ejemplo, css=CSS):
     banner = '<p class="ejemplo">Datos de ejemplo · Sample data</p>' if ejemplo else ""
+    selector = selector_idiomas(idiomas)
     return f"""<!doctype html>
 <html lang="{idiomas[0]}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Delegación {e(nombre_es)} · Festival del Almojábano</title>
+<title>{e(titulo)} · Festival del Almojábano</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#ffb000">
@@ -194,13 +265,13 @@ def pagina(pais, comite_tel, ejemplo=False):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Rubik+Spray+Paint&display=swap" rel="stylesheet">
-<style>{CSS}</style>
+<style>{css}</style>
 </head>
 <body>
 <div class="wrap"><main class="page">
 {banner}
 <img class="logo" src="{LOGO}" alt="Festival Folklórico Internacional del Almojábano con Queso" width="586" height="300">
-<h2 class="label">{e(T["es"]["etiqueta"].format(pais=nombre_es))}</h2>
+<h2 class="label">{e(etiqueta)}</h2>
 {selector}
 {bloques}
 <p class="foot">festivaldelalmojabano.com</p>
@@ -262,6 +333,15 @@ def main():
         qr.save(qr_dir / f"{p['slug']}.svg", scale=10, border=2)
         qr.save(qr_dir / f"{p['slug']}.png", scale=24, border=2)
         print(f"{p['slug']:10} {url}")
+
+    carpeta = destino / "internacionales"
+    carpeta.mkdir(exist_ok=True)
+    (carpeta / "index.html").write_text(pagina_internacional(datos["paises"]), encoding="utf-8")
+    print(f"{'todos':10} {base}/internacionales/")
+    for p in datos["paises"]:
+        for n, g in enumerate(p["guias"], 1):
+            if not g.get("telefono"):
+                avisos.append(f"{p['slug']}: falta el teléfono del guía {n}")
 
     (destino / "robots.txt").write_text("User-agent: *\nDisallow: /d/\n", encoding="utf-8")
     if cambiado and not demo:

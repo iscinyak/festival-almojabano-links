@@ -25,7 +25,17 @@
         "direccion": "",
         "mapa": "https://maps.app.goo.gl/7Yz7dyRHcTYqxfdv7"
       },
-      "token": "y5yj77w7fr"
+      "token": "y5yj77w7fr",
+      "guias": [
+        {
+          "nombre": "Joseph",
+          "telefono": "+507 6320-1062"
+        },
+        {
+          "nombre": "Julio",
+          "telefono": "+507 6448-7131"
+        }
+      ]
     },
     {
       "slug": "mexico",
@@ -47,7 +57,17 @@
         "direccion": "",
         "mapa": "https://maps.app.goo.gl/7Yz7dyRHcTYqxfdv7"
       },
-      "token": "8fb8wppqj8"
+      "token": "8fb8wppqj8",
+      "guias": [
+        {
+          "nombre": "Kelvin",
+          "telefono": "+507 6251-3885"
+        },
+        {
+          "nombre": "Yibelis",
+          "telefono": "+507 6377-9666"
+        }
+      ]
     },
     {
       "slug": "chequia",
@@ -71,7 +91,17 @@
         "direccion": "",
         "mapa": "https://maps.app.goo.gl/7Yz7dyRHcTYqxfdv7"
       },
-      "token": "zsqgfp3rtu"
+      "token": "zsqgfp3rtu",
+      "guias": [
+        {
+          "nombre": "Adriana",
+          "telefono": "+507 6272-4967"
+        },
+        {
+          "nombre": "Kevin",
+          "telefono": "+507 6899-6786"
+        }
+      ]
     }
   ]
 }
