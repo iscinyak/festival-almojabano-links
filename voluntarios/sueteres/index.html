@@ -99,15 +99,28 @@ mask:radial-gradient(var(--m) at 100% 0,#0000 96%,#000) 0 0/100% 51% no-repeat,r
 .prenda{display:grid;align-content:center;gap:12px;padding:14px 18px;background:#fff;border-left:3px dashed #d9c6de;
 -webkit-mask:radial-gradient(var(--m) at 0 0,#0000 96%,#000) 0 0/100% 51% no-repeat,radial-gradient(var(--m) at 0 100%,#0000 96%,#000) 0 100%/100% 51% no-repeat;
 mask:radial-gradient(var(--m) at 0 0,#0000 96%,#000) 0 0/100% 51% no-repeat,radial-gradient(var(--m) at 0 100%,#0000 96%,#000) 0 100%/100% 51% no-repeat}
-.muda{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:center;gap:16px}
+.muda{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;gap:16px}
 .muda + .muda{padding-top:12px;border-top:1px solid #eadfec}
-.prenda svg{display:block;width:84px;height:auto}
+.muda svg,.muda img{display:block;width:100%;height:auto}
+.muda a{color:var(--purple);font-weight:800;text-underline-offset:3px}
+.muda .foto{display:block;border-radius:12px}
+.ver{display:inline-flex;align-items:center;min-height:44px;margin-bottom:-10px;font-size:.92rem}
+.modelos{position:relative;z-index:2;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:20px;color:var(--ink)}
+.modelo{padding:20px 18px 22px;border-radius:var(--r);background:#fff;scroll-margin-top:16px}
+.modelo h3{font:400 1.7rem/1 var(--f-display);text-transform:uppercase;text-align:center}
+.modelo:target{box-shadow:0 0 0 5px var(--gold)}
+.lados{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.lados figure{text-align:center}
+.lados img{display:block;width:100%;height:auto}
+.lados figcaption{margin-top:8px;font-weight:700;color:#5a4860}
+.modelo p{margin-top:14px;text-align:center;font-weight:600}
+.muda a:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
 .turno{display:block;width:fit-content;margin-bottom:6px;padding:5px 10px;border-radius:999px;background:var(--purple);color:#fff;font:400 .75rem/1 var(--f-display);text-transform:uppercase}
 .prenda h3{font:800 1.3rem/1.15 var(--f-text)}
 .prenda p{margin-top:4px;font-size:.95rem;line-height:1.3;color:#5a4860}
 .falta h3{color:#5a4860}
 @media (max-width:480px){.sueteres li{grid-template-columns:96px minmax(0,1fr);min-height:112px}.fecha{font-size:.92rem}.fecha b{font-size:2.9rem}
-.prenda{padding:12px 14px}.muda{grid-template-columns:62px minmax(0,1fr);gap:12px}.prenda svg{width:62px}.prenda h3{font-size:1.15rem}.prenda p{font-size:.88rem}}
+.prenda{padding:12px 14px}.muda{grid-template-columns:92px minmax(0,1fr);gap:12px}.modelo{padding-inline:12px}.lados{gap:6px}.prenda h3{font-size:1.15rem}.prenda p{font-size:.88rem}}
 </style>
 </head>
 <body>
@@ -129,23 +142,32 @@ mask:radial-gradient(var(--m) at 0 0,#0000 96%,#000) 0 0/100% 51% no-repeat,radi
 <section class="grupo">
 <h2 class="f-h2 tramo tramo-antes">Antes del festival</h2>
 <ol class="sueteres">
-<li data-fecha="2027-01-14"><div class="fecha"><b>14</b><span>Jueves</span></div><div class="prenda"><div class="muda"><svg viewBox="0 0 100 92" aria-hidden="true"><path d="M36 7 13 18 4 42l17 7 5-9v45h48V40l5 9 17-7-9-24L64 7c-4 9-24 9-28 0Z" fill="#74142f" stroke="#1d1020" stroke-width="3" stroke-linejoin="round"/></svg><div><h3>Rojo vino</h3><p>Bienvenida a las delegaciones</p></div></div></div></li>
-<li data-fecha="2027-01-15"><div class="fecha"><b>15</b><span>Viernes</span></div><div class="prenda"><div class="muda"><svg viewBox="0 0 100 92" aria-hidden="true"><path d="M36 7 13 18 4 42l17 7 5-9v45h48V40l5 9 17-7-9-24L64 7c-4 9-24 9-28 0Z" fill="#e3262e" stroke="#1d1020" stroke-width="3" stroke-linejoin="round"/></svg><div><h3>Rojo</h3><p>Rueda de prensa y Almojábano en tu ciudad</p></div></div></div></li>
-<li data-fecha="2027-01-16"><div class="fecha"><b>16</b><span>Sábado</span></div><div class="prenda"><div class="muda"><svg viewBox="0 0 100 92" aria-hidden="true"><path d="M36 7 13 18 4 42l17 7 5-9v45h48V40l5 9 17-7-9-24L64 7c-4 9-24 9-28 0Z" fill="#151515" stroke="#1d1020" stroke-width="3" stroke-linejoin="round"/></svg><div><h3>Negro</h3><p>Día Familiar y Sabores y Tradiciones</p></div></div></div></li>
-<li data-fecha="2027-01-17"><div class="fecha"><b>17</b><span>Domingo</span></div><div class="prenda"><div class="muda"><svg viewBox="0 0 100 92" aria-hidden="true"><path d="M36 7 13 18 4 42l17 7 5-9v45h48V40l5 9 17-7-9-24L64 7c-4 9-24 9-28 0Z" fill="#ffd60a" stroke="#1d1020" stroke-width="3" stroke-linejoin="round"/></svg><div><span class="turno">Mañana</span><h3>Amarillo</h3><p>Misa por la paz y foto oficial</p></div></div><div class="muda"><svg viewBox="0 0 100 92" aria-hidden="true"><path d="M36 7 13 18 4 42l17 7 5-9v45h48V40l5 9 17-7-9-24L64 7c-4 9-24 9-28 0Z" fill="#74142f" stroke="#1d1020" stroke-width="3" stroke-linejoin="round"/></svg><div><span class="turno">Noche</span><h3>Rojo vino</h3></div></div></div></li>
-<li data-fecha="2027-01-18"><div class="fecha"><b>18</b><span>Lunes</span></div><div class="prenda"><div class="muda"><svg viewBox="0 0 100 92" aria-hidden="true"><path d="M36 7 13 18 4 42l17 7 5-9v45h48V40l5 9 17-7-9-24L64 7c-4 9-24 9-28 0Z" fill="#e3262e" stroke="#1d1020" stroke-width="3" stroke-linejoin="round"/></svg><div><h3>Rojo</h3><p>Siembra de árbol y Almojábano en tu ciudad</p></div></div></div></li>
-<li data-fecha="2027-01-19"><div class="fecha"><b>19</b><span>Martes</span></div><div class="prenda"><div class="muda"><svg viewBox="0 0 100 92" aria-hidden="true"><path d="M36 7 13 18 4 42l17 7 5-9v45h48V40l5 9 17-7-9-24L64 7c-4 9-24 9-28 0Z" fill="#151515" stroke="#1d1020" stroke-width="3" stroke-linejoin="round"/></svg><div><h3>Negro</h3><p>Almojábano Kids, taller y ensayos</p></div></div></div></li>
+<li data-fecha="2027-01-14"><div class="fecha"><b>14</b><span>Jueves</span></div><div class="prenda"><div class="muda"><a class="foto" href="#rojo-vino" tabindex="-1" aria-hidden="true"><img src="img/rojo-vino-frente.webp" alt="" width="520" height="590"></a><div><h3>Rojo vino</h3><p>Bienvenida a las delegaciones</p><a class="ver" href="#rojo-vino" aria-label="Ver de cerca el suéter rojo vino">Ver de cerca</a></div></div></div></li>
+<li data-fecha="2027-01-15"><div class="fecha"><b>15</b><span>Viernes</span></div><div class="prenda"><div class="muda"><a class="foto" href="#rojo" tabindex="-1" aria-hidden="true"><img src="img/rojo-frente.webp" alt="" width="520" height="590"></a><div><h3>Rojo</h3><p>Rueda de prensa y Almojábano en tu ciudad</p><a class="ver" href="#rojo" aria-label="Ver de cerca el suéter rojo">Ver de cerca</a></div></div></div></li>
+<li data-fecha="2027-01-16"><div class="fecha"><b>16</b><span>Sábado</span></div><div class="prenda"><div class="muda"><a class="foto" href="#negro" tabindex="-1" aria-hidden="true"><img src="img/negro-frente.webp" alt="" width="520" height="590"></a><div><h3>Negro</h3><p>Día Familiar y Sabores y Tradiciones</p><a class="ver" href="#negro" aria-label="Ver de cerca el suéter negro">Ver de cerca</a></div></div></div></li>
+<li data-fecha="2027-01-17"><div class="fecha"><b>17</b><span>Domingo</span></div><div class="prenda"><div class="muda"><a class="foto" href="#amarillo" tabindex="-1" aria-hidden="true"><img src="img/amarillo-frente.webp" alt="" width="520" height="590"></a><div><span class="turno">Mañana</span><h3>Amarillo</h3><p>Misa por la paz y foto oficial</p><a class="ver" href="#amarillo" aria-label="Ver de cerca el suéter amarillo">Ver de cerca</a></div></div><div class="muda"><a class="foto" href="#rojo-vino" tabindex="-1" aria-hidden="true"><img src="img/rojo-vino-frente.webp" alt="" width="520" height="590"></a><div><span class="turno">Noche</span><h3>Rojo vino</h3><a class="ver" href="#rojo-vino" aria-label="Ver de cerca el suéter rojo vino">Ver de cerca</a></div></div></div></li>
+<li data-fecha="2027-01-18"><div class="fecha"><b>18</b><span>Lunes</span></div><div class="prenda"><div class="muda"><a class="foto" href="#rojo" tabindex="-1" aria-hidden="true"><img src="img/rojo-frente.webp" alt="" width="520" height="590"></a><div><h3>Rojo</h3><p>Siembra de árbol y Almojábano en tu ciudad</p><a class="ver" href="#rojo" aria-label="Ver de cerca el suéter rojo">Ver de cerca</a></div></div></div></li>
+<li data-fecha="2027-01-19"><div class="fecha"><b>19</b><span>Martes</span></div><div class="prenda"><div class="muda"><a class="foto" href="#negro" tabindex="-1" aria-hidden="true"><img src="img/negro-frente.webp" alt="" width="520" height="590"></a><div><h3>Negro</h3><p>Almojábano Kids, taller y ensayos</p><a class="ver" href="#negro" aria-label="Ver de cerca el suéter negro">Ver de cerca</a></div></div></div></li>
 </ol>
 </section>
 <section class="grupo">
 <h2 class="f-h2 tramo">El festival</h2>
 <ol class="sueteres">
-<li data-fecha="2027-01-20"><div class="fecha"><b>20</b><span>Miércoles</span></div><div class="prenda"><div class="muda"><svg viewBox="0 0 100 92" aria-hidden="true"><path d="M36 7 13 18 4 42l17 7 5-9v45h48V40l5 9 17-7-9-24L64 7c-4 9-24 9-28 0Z" fill="#ffd60a" stroke="#1d1020" stroke-width="3" stroke-linejoin="round"/></svg><div><h3>Amarillo</h3><p>Inauguración y presentaciones folklóricas</p></div></div></div></li>
-<li data-fecha="2027-01-21"><div class="fecha"><b>21</b><span>Jueves</span></div><div class="prenda"><div class="muda"><svg viewBox="0 0 100 92" aria-hidden="true"><path d="M36 7 13 18 4 42l17 7 5-9v45h48V40l5 9 17-7-9-24L64 7c-4 9-24 9-28 0Z" fill="#74142f" stroke="#1d1020" stroke-width="3" stroke-linejoin="round"/></svg><div><h3>Rojo vino</h3><p>Concursos y presentación de grupos de Chiriquí</p></div></div></div></li>
-<li data-fecha="2027-01-22"><div class="fecha"><b>22</b><span>Viernes</span></div><div class="prenda"><div class="muda"><svg viewBox="0 0 100 92" aria-hidden="true"><path d="M36 7 13 18 4 42l17 7 5-9v45h48V40l5 9 17-7-9-24L64 7c-4 9-24 9-28 0Z" fill="#e3262e" stroke="#1d1020" stroke-width="3" stroke-linejoin="round"/></svg><div><h3>Rojo</h3><p>Concursos y presentaciones folklóricas</p></div></div></div></li>
-<li data-fecha="2027-01-23"><div class="fecha"><b>23</b><span>Sábado</span></div><div class="prenda"><div class="muda"><svg viewBox="0 0 100 92" aria-hidden="true"><path d="M36 7 13 18 4 42l17 7 5-9v45h48V40l5 9 17-7-9-24L64 7c-4 9-24 9-28 0Z" fill="#151515" stroke="#1d1020" stroke-width="3" stroke-linejoin="round"/></svg><div><h3>Negro</h3><p>Concurso de pollera y grupos nacionales</p></div></div></div></li>
-<li data-fecha="2027-01-24"><div class="fecha"><b>24</b><span>Domingo</span></div><div class="prenda"><div class="muda"><svg viewBox="0 0 100 92" aria-hidden="true"><path d="M36 7 13 18 4 42l17 7 5-9v45h48V40l5 9 17-7-9-24L64 7c-4 9-24 9-28 0Z" fill="#ffd60a" stroke="#1d1020" stroke-width="3" stroke-linejoin="round"/></svg><div><h3>Amarillo</h3><p>Desfile de carretas y clausura</p></div></div></div></li>
+<li data-fecha="2027-01-20"><div class="fecha"><b>20</b><span>Miércoles</span></div><div class="prenda"><div class="muda"><a class="foto" href="#amarillo" tabindex="-1" aria-hidden="true"><img src="img/amarillo-frente.webp" alt="" width="520" height="590"></a><div><h3>Amarillo</h3><p>Inauguración y presentaciones folklóricas</p><a class="ver" href="#amarillo" aria-label="Ver de cerca el suéter amarillo">Ver de cerca</a></div></div></div></li>
+<li data-fecha="2027-01-21"><div class="fecha"><b>21</b><span>Jueves</span></div><div class="prenda"><div class="muda"><a class="foto" href="#rojo-vino" tabindex="-1" aria-hidden="true"><img src="img/rojo-vino-frente.webp" alt="" width="520" height="590"></a><div><h3>Rojo vino</h3><p>Concursos y presentación de grupos de Chiriquí</p><a class="ver" href="#rojo-vino" aria-label="Ver de cerca el suéter rojo vino">Ver de cerca</a></div></div></div></li>
+<li data-fecha="2027-01-22"><div class="fecha"><b>22</b><span>Viernes</span></div><div class="prenda"><div class="muda"><a class="foto" href="#rojo" tabindex="-1" aria-hidden="true"><img src="img/rojo-frente.webp" alt="" width="520" height="590"></a><div><h3>Rojo</h3><p>Concursos y presentaciones folklóricas</p><a class="ver" href="#rojo" aria-label="Ver de cerca el suéter rojo">Ver de cerca</a></div></div></div></li>
+<li data-fecha="2027-01-23"><div class="fecha"><b>23</b><span>Sábado</span></div><div class="prenda"><div class="muda"><a class="foto" href="#negro" tabindex="-1" aria-hidden="true"><img src="img/negro-frente.webp" alt="" width="520" height="590"></a><div><h3>Negro</h3><p>Concurso de pollera y grupos nacionales</p><a class="ver" href="#negro" aria-label="Ver de cerca el suéter negro">Ver de cerca</a></div></div></div></li>
+<li data-fecha="2027-01-24"><div class="fecha"><b>24</b><span>Domingo</span></div><div class="prenda"><div class="muda"><a class="foto" href="#amarillo" tabindex="-1" aria-hidden="true"><img src="img/amarillo-frente.webp" alt="" width="520" height="590"></a><div><h3>Amarillo</h3><p>Desfile de carretas y clausura</p><a class="ver" href="#amarillo" aria-label="Ver de cerca el suéter amarillo">Ver de cerca</a></div></div></div></li>
 </ol>
+</section>
+<section class="grupo">
+<h2 class="f-h2 tramo">Cuál es cuál</h2>
+<div class="modelos">
+<article class="modelo" id="rojo-vino"><h3>Rojo vino</h3><div class="lados"><figure><img src="img/rojo-vino-frente.webp" alt="Suéter rojo vino, frente" width="520" height="590" loading="lazy"><figcaption>Frente</figcaption></figure><figure><img src="img/rojo-vino-espalda.webp" alt="Suéter rojo vino, espalda" width="520" height="590" loading="lazy"><figcaption>Espalda</figcaption></figure></div><p>Jueves 14, domingo 17 (noche) y jueves 21</p></article>
+<article class="modelo" id="rojo"><h3>Rojo</h3><div class="lados"><figure><img src="img/rojo-frente.webp" alt="Suéter rojo, frente" width="520" height="590" loading="lazy"><figcaption>Frente</figcaption></figure><figure><img src="img/rojo-espalda.webp" alt="Suéter rojo, espalda" width="520" height="590" loading="lazy"><figcaption>Espalda</figcaption></figure></div><p>Viernes 15, lunes 18 y viernes 22</p></article>
+<article class="modelo" id="negro"><h3>Negro</h3><div class="lados"><figure><img src="img/negro-frente.webp" alt="Suéter negro, frente" width="520" height="590" loading="lazy"><figcaption>Frente</figcaption></figure><figure><img src="img/negro-espalda.webp" alt="Suéter negro, espalda" width="520" height="590" loading="lazy"><figcaption>Espalda</figcaption></figure></div><p>Sábado 16, martes 19 y sábado 23</p></article>
+<article class="modelo" id="amarillo"><h3>Amarillo</h3><div class="lados"><figure><img src="img/amarillo-frente.webp" alt="Suéter amarillo, frente" width="520" height="590" loading="lazy"><figcaption>Frente</figcaption></figure><figure><img src="img/amarillo-espalda.webp" alt="Suéter amarillo, espalda" width="520" height="590" loading="lazy"><figcaption>Espalda</figcaption></figure></div><p>Domingo 17 (mañana), miércoles 20 y domingo 24</p></article>
+</div>
 </section>
 </div>
 </div>

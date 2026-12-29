@@ -1,13 +1,16 @@
 {
-"2027-01-14": {"sueter": "Rojo vino", "color": "#74142f"},
-"2027-01-15": {"sueter": "Rojo", "color": "#e3262e"},
-"2027-01-16": {"sueter": "Negro", "color": "#151515"},
-"2027-01-17": [{"turno": "Mañana", "sueter": "Amarillo", "color": "#ffd60a"}, {"turno": "Noche", "sueter": "Rojo vino", "color": "#74142f"}],
-"2027-01-18": {"sueter": "Rojo", "color": "#e3262e"},
-"2027-01-19": {"sueter": "Negro", "color": "#151515"},
-"2027-01-20": {"sueter": "Amarillo", "color": "#ffd60a"},
-"2027-01-21": {"sueter": "Rojo vino", "color": "#74142f"},
-"2027-01-22": {"sueter": "Rojo", "color": "#e3262e"},
-"2027-01-23": {"sueter": "Negro", "color": "#151515"},
-"2027-01-24": {"sueter": "Amarillo", "color": "#ffd60a"}
+"sueteres": {"Rojo vino": "rojo-vino", "Rojo": "rojo", "Negro": "negro", "Amarillo": "amarillo"},
+"dias": {
+ "2027-01-14": "Rojo vino",
+ "2027-01-15": "Rojo",
+ "2027-01-16": "Negro",
+ "2027-01-17": {"Mañana": "Amarillo", "Noche": "Rojo vino"},
+ "2027-01-18": "Rojo",
+ "2027-01-19": "Negro",
+ "2027-01-20": "Amarillo",
+ "2027-01-21": "Rojo vino",
+ "2027-01-22": "Rojo",
+ "2027-01-23": "Negro",
+ "2027-01-24": "Amarillo"
+}
 }
