@@ -2,6 +2,8 @@
 
 La arma generar_delegaciones.py. Los suéteres salen de sueteres.json, un renglón por día:
     "2027-01-14": {"sueter": "Rojo", "color": "#d7263d"}
+Si un día se cambia de suéter, va una lista, cada uno con su "turno":
+    "2027-01-17": [{"turno": "Mañana", "sueter": "Amarillo", "color": "#ffd60a"}, {"turno": "Noche", ...}]
 "sueter" es el nombre que se lee y "color" el del dibujo. El día sin "sueter" sale como "Por confirmar"
 (nunca se rellena con uno de ejemplo).
 """
@@ -23,15 +25,18 @@ CSS = programa.CSS + """
 mask:radial-gradient(var(--m) at 100% 0,#0000 96%,#000) 0 0/100% 51% no-repeat,radial-gradient(var(--m) at 100% 100%,#0000 96%,#000) 0 100%/100% 51% no-repeat}
 .fecha b{font:400 3.4rem/.8 var(--f-display);color:var(--gold)}
 .fecha .hoy{padding:5px 11px;border-radius:999px;background:var(--gold);color:var(--ink);font:400 .8rem/1 var(--f-display);text-transform:uppercase}
-.prenda{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:center;gap:16px;padding:14px 18px;background:#fff;border-left:3px dashed #d9c6de;
+.prenda{display:grid;align-content:center;gap:12px;padding:14px 18px;background:#fff;border-left:3px dashed #d9c6de;
 -webkit-mask:radial-gradient(var(--m) at 0 0,#0000 96%,#000) 0 0/100% 51% no-repeat,radial-gradient(var(--m) at 0 100%,#0000 96%,#000) 0 100%/100% 51% no-repeat;
 mask:radial-gradient(var(--m) at 0 0,#0000 96%,#000) 0 0/100% 51% no-repeat,radial-gradient(var(--m) at 0 100%,#0000 96%,#000) 0 100%/100% 51% no-repeat}
+.muda{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:center;gap:16px}
+.muda + .muda{padding-top:12px;border-top:1px solid #eadfec}
 .prenda svg{display:block;width:84px;height:auto}
+.turno{display:block;width:fit-content;margin-bottom:6px;padding:5px 10px;border-radius:999px;background:var(--purple);color:#fff;font:400 .75rem/1 var(--f-display);text-transform:uppercase}
 .prenda h3{font:800 1.3rem/1.15 var(--f-text)}
 .prenda p{margin-top:4px;font-size:.95rem;line-height:1.3;color:#5a4860}
 .falta h3{color:#5a4860}
 @media (max-width:480px){.sueteres li{grid-template-columns:96px minmax(0,1fr);min-height:112px}.fecha{font-size:.92rem}.fecha b{font-size:2.9rem}
-.prenda{grid-template-columns:62px minmax(0,1fr);gap:12px;padding:12px 14px}.prenda svg{width:62px}.prenda h3{font-size:1.15rem}.prenda p{font-size:.88rem}}
+.prenda{padding:12px 14px}.muda{grid-template-columns:62px minmax(0,1fr);gap:12px}.prenda svg{width:62px}.prenda h3{font-size:1.15rem}.prenda p{font-size:.88rem}}
 """
 
 JS = """
@@ -55,17 +60,24 @@ def pagina_sueteres(volver_icono):
     dias = [d for tr in datos["tramos"] for d in tr["dias"]]
     avisos = [f"suéteres: {f} no es un día del cronograma" for f in sueteres if f not in {d["fecha"] for d in dias}]
 
-    def fila(d):
-        s = sueteres.get(d["fecha"], {})
-        nombre, color = s.get("sueter", ""), s.get("color", "")
+    def muda(d, s, resumen):
+        nombre, color, turno = s.get("sueter", ""), s.get("color", ""), s.get("turno", "")
         if not nombre:
             avisos.append(f"suéteres: falta el del {d['dia'].lower()} {d['n']}")
             color = ""
         elif not re.fullmatch(r"#[0-9a-fA-F]{6}", color):
             avisos.append(f"suéteres: el color del {d['dia'].lower()} {d['n']} debe ser como #d7263d")
             color = ""
+        turno_html = f'<span class="turno">{e(turno)}</span>' if turno else ""
+        nota = f"<p>{e(resumen)}</p>" if resumen else ""
+        return f'<div class="muda{"" if nombre else " falta"}">{dibujo(color)}<div>{turno_html}<h3>{e(nombre or "Por confirmar")}</h3>{nota}</div></div>'
+
+    def fila(d):
+        del_dia = sueteres.get(d["fecha"], {})
+        del_dia = del_dia if isinstance(del_dia, list) else [del_dia]
+        mudas = "".join(muda(d, s, d["resumen"] if n == 0 else "") for n, s in enumerate(del_dia))
         return (f'<li data-fecha="{e(d["fecha"])}"><div class="fecha"><b>{e(d["n"])}</b><span>{e(d["dia"])}</span></div>'
-                f'<div class="prenda{"" if nombre else " falta"}">{dibujo(color)}<div><h3>{e(nombre or "Por confirmar")}</h3><p>{e(d["resumen"])}</p></div></div></li>\n')
+                f'<div class="prenda">{mudas}</div></li>\n')
 
     grupos = "".join(
         f'<section class="grupo">\n<h2 class="f-h2 tramo{" tramo-antes" if n == 0 else ""}">{e(tr["titulo"])}</h2>\n'
