@@ -2,7 +2,10 @@
 
     python programa.py    # vuelve a copiar el cronograma oficial en programa.json (si allá cambia algo)
 
-Después hay que correr generar_delegaciones.py, que arma con esos datos programa/ e internacionales/programa/.
+Después hay que correr generar_delegaciones.py, que arma con esos datos tres páginas:
+    programa/                  igual a la oficial
+    internacionales/programa/  en tres idiomas, sin "Ver bases" ni "Privado" y con los sellos de lo que hay que llevar
+    voluntarios/programa/      igual a la oficial, más los sellos
 Las traducciones al checo y al inglés están en programa_traducciones.json, por texto en español.
 """
 import html, json, re, sys
@@ -156,14 +159,45 @@ var hoy=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Panama'}).format(new 
 if(talon){var s=document.createElement('span');s.className='hoy';s.dataset.t='';s.textContent='Hoy';talon.appendChild(s)}})();
 """
 
+# Lo que hay que llevar a cada actividad, como sellos. No viene de la web oficial: se decide aquí, por el comienzo del título.
+LLEVAR = {"Almojábano en tu ciudad": ["bandera", "letrero", "obsequio"]}
+SELLOS = {
+    "bandera": ("Bandera", '<path d="M6 21V4h13l-3.500 4.250L19 12.500H6"/>'),
+    "letrero": ("Letrero", '<rect x="3" y="4" width="18" height="9.500" rx="2"/><path d="M12 13.500V21M7.500 8.750h9"/>'),
+    "obsequio": ("Obsequio", '<path d="M4.500 12v8.500h15V12M3 8h18v4H3zM12 8v12.500M12 8C10.500 3.500 6 3 6 5.500 6 7.500 9 8 12 8zM12 8c1.500-4.500 6-5 6-2.500C18 7.500 15 8 12 8z"/>'),
+}
+CSS_SELLOS = """
+.sellos{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px}
+.lleva{font:800 1rem/1 var(--f-text)}
+.sello{display:grid;justify-items:center;min-width:80px;color:var(--c)}
+.sello svg{width:62px;height:62px;padding:8px 17px 22px;border:2.500px solid;border-radius:50%;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4px}
+.sello b{margin-top:-25px;padding:6px 9px;border-radius:7px;background:var(--c);color:#fff;font:400 .8rem/1 var(--f-display);text-transform:uppercase;white-space:nowrap}
+.s-bandera{--c:var(--purple);rotate:-7deg}.s-letrero{--c:#0c6b79;rotate:4deg}.s-obsequio{--c:#b92f3b;rotate:-4deg}
+@media (max-width:620px){.lleva{flex-basis:100%}}
+"""
+
 
 def e(s):
     return html.escape(s, quote=True)
 
 
+def llevar(ev):
+    return next((cosas for comienzo, cosas in LLEVAR.items() if ev["titulo"].startswith(comienzo)), [])
+
+
+def sellos_html(ev, t):
+    cosas = llevar(ev)
+    if not cosas:
+        return ""
+    dibujos = "".join(
+        f'<span class="sello s-{x}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" '
+        f'stroke-linejoin="round" aria-hidden="true">{SELLOS[x][1]}</svg><b{t}>{SELLOS[x][0]}</b></span> ' for x in cosas)
+    return f'<div class="sellos"><span class="lleva"{t}>Lleva:</span> {dibujos}</div>'
+
+
 def textos(datos):
     """Todos los textos en español de la página, para comprobar que tengan traducción."""
-    yield from (datos["titulo"], datos["intro"], *datos["notas"], "Hoy", "Volver", "Ver bases", "Web oficial:")
+    yield from (datos["titulo"], datos["intro"], *datos["notas"], "Hoy", "Volver", "Web oficial:", "Lleva:", *(x[0] for x in SELLOS.values()))
     for tramo in datos["tramos"]:
         yield tramo["titulo"]
         for d in tramo["dias"]:
@@ -182,9 +216,16 @@ def horas(datos):
     return cs, en
 
 
-def pagina(volver_icono, selector="", js_idiomas=""):
-    """Sin selector: solo español (programa/). Con selector: tres idiomas y sin indexar (internacionales/programa/)."""
+def pagina(volver_icono, selector="", js_idiomas="", oculta=False, solo_informar=False, sellos=False):
+    """Sin opciones es la copia de la oficial. Con selector va en tres idiomas; oculta: sin indexar;
+    solo_informar: sin los enlaces a las bases ni la etiqueta Privado; sellos: lo que hay que llevar."""
     datos = json.loads(DATOS.read_text(encoding="utf-8"))
+    if solo_informar:
+        datos["notas"] = [x for x in datos["notas"] if "Privado" not in x]
+        for ev in (ev for tr in datos["tramos"] for d in tr["dias"] for ev in d["eventos"]):
+            ev["bases"] = ""
+            if ev["etiqueta"] and ev["etiqueta"][0] == "privado":
+                ev["etiqueta"] = None
     varios, avisos = bool(selector), []
     t = " data-t" if varios else ""
 
@@ -196,7 +237,7 @@ def pagina(volver_icono, selector="", js_idiomas=""):
             aria = "" if varios else f' aria-label="Ver bases: {e(ev["titulo"])}"'
             bases = f'<a class="ver-bases" href="{e(ev["bases"])}" target="_blank" rel="noopener"{aria}{t}>Ver bases</a>' if ev["bases"] else ""
             filas += (f'<li><time datetime="{e(ev["iso"])}"{t}>{e(ev["hora"])}</time>'
-                      f'<div><h4><span{t}>{e(ev["titulo"])}</span>{etiqueta}</h4>{detalle}</div>{bases}</li>\n')
+                      f'<div><h4><span{t}>{e(ev["titulo"])}</span>{etiqueta}</h4>{detalle}{sellos_html(ev, t) if sellos else ""}</div>{bases}</li>\n')
         return (f'<section class="boleto" id="{e(d["id"])}" data-fecha="{e(d["fecha"])}">\n<div class="talon"><h3><span class="n">{e(d["n"])}</span> '
                 f'<span class="dia"{t}>{e(d["dia"])}</span></h3><p{t}>{e(d["resumen"])}</p></div>\n<ol class="lista">\n{filas}</ol>\n</section>\n')
 
@@ -211,13 +252,23 @@ def pagina(volver_icono, selector="", js_idiomas=""):
         trad = json.loads(TRADUCCIONES.read_text(encoding="utf-8"))
         avisos = [f"programa: falta traducir «{x}»" for x in dict.fromkeys(textos(datos)) if x not in trad]
         cs, en = horas(datos)
-        for x, (c, i) in trad.items():
-            cs[x], en[x] = c, i
+        for x in dict.fromkeys(textos(datos)):
+            if x in trad:
+                cs[x], en[x] = trad[x]
         scripts += f"window.TEXTOS={json.dumps({'cs': cs, 'en': en}, ensure_ascii=False)};{js_idiomas}"
-        cabeza = '<meta name="robots" content="noindex, nofollow, noarchive">'
-    else:
-        cabeza = (f'<meta name="description" content="{e(datos["intro"])}">\n<link rel="canonical" href="{OFICIAL}/cronograma">')
+    cabeza = OCULTA if oculta else f'<meta name="description" content="{e(datos["intro"])}">\n<link rel="canonical" href="{OFICIAL}/cronograma">'
+    return marco("Programa 2027", cabeza, volver_icono, datos["titulo"], datos["intro"], f"""<nav class="barra" aria-label="Días del cronograma">{barra}</nav>
+<div class="wrap">
+{cuerpo}<p class="nota">{notas}</p>
+<p class="pie"><span{t}>Web oficial:</span> <a href="{OFICIAL}/cronograma">festivaldelalmojabano.com</a></p>
+</div>""", CSS + (CSS_SELLOS if sellos else ""), scripts, selector, t), avisos
 
+
+OCULTA = '<meta name="robots" content="noindex, nofollow, noarchive">'
+
+
+def marco(nombre, cabeza, volver_icono, titulo, intro, contenido, css, scripts, selector="", t=""):
+    """La cabecera amarilla con Volver y el título, y debajo el contenido sobre el degradado."""
     def sticker(archivo, estilo):
         return f'<figure class="sticker" style="{estilo}" aria-hidden="true"><img src="{IMG}{archivo}" alt=""></figure>\n'
 
@@ -230,37 +281,33 @@ def pagina(volver_icono, selector="", js_idiomas=""):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Programa 2027 · Festival del Almojábano</title>
+<title>{e(nombre)} · Festival del Almojábano</title>
 {cabeza}
 <meta name="theme-color" content="#ffb000">
 <link rel="icon" href="{IMG}327-110a257a/festival-favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Rubik+Spray+Paint&display=swap" rel="stylesheet">
-<style>{CSS}</style>
+<style>{css}</style>
 </head>
 <body>
 <main>
 <section class="phero">
 {stickers}<div class="wrap">
 <a class="volver" href="../">{volver_icono}<span{t}>Volver</span></a>
-<h1{t}>{e(datos["titulo"])}</h1>
-<p class="f-lead"{t}>{e(datos["intro"])}</p>
+<h1{t}>{e(titulo)}</h1>
+<p class="f-lead"{t}>{e(intro)}</p>
 {selector}
 </div>
 </section>
 <div class="dias">
-<nav class="barra" aria-label="Días del cronograma">{barra}</nav>
-<div class="wrap">
-{cuerpo}<p class="nota">{notas}</p>
-<p class="pie"><span{t}>Web oficial:</span> <a href="{OFICIAL}/cronograma">festivaldelalmojabano.com</a></p>
-</div>
+{contenido}
 </div>
 </main>
 <script>{scripts}</script>
 </body>
 </html>
-""", avisos
+"""
 
 
 if __name__ == "__main__":

@@ -7,9 +7,13 @@ Uso:
 También crea la parte de delegaciones internacionales:
     internacionales/index.html           copia de la portada (index.html) sin el conteo y con el botón "¿Te perdiste?"
     internacionales/perdidos/index.html  los guías de todos los países, el 911 y los mapas
-    internacionales/programa/index.html  el programa en tres idiomas
-Y programa/index.html, el mismo programa en español para la portada (los datos salen de programa.py).
-No se enlazan desde la principal ni se nombran en robots.txt (nombrarlas ahí las delataría).
+    internacionales/programa/index.html  el programa en tres idiomas, sin concursos y con los sellos de lo que hay que llevar
+La de voluntarios (ver voluntarios.py):
+    voluntarios/index.html           copia de la portada sin el conteo y con el botón "Cronograma de suéteres"
+    voluntarios/programa/index.html  el programa con los sellos
+    voluntarios/sueteres/index.html  el suéter de cada día (sueteres.json)
+Y programa/index.html, la copia del programa oficial para la portada (los datos salen de programa.py).
+Las de internacionales y voluntarios no se enlazan desde la principal ni se nombran en robots.txt (nombrarlas ahí las delataría).
 Si cambia index.html, hay que volver a correr este programa para que la copia quede igual.
 
 Las páginas no llevan nombres ni documentos de las personas: solo hotel, teléfonos y emergencias.
@@ -22,6 +26,7 @@ from urllib.parse import quote
 import segno
 
 import programa
+import voluntarios
 
 RAIZ = Path(__file__).parent
 DATOS = RAIZ / "delegaciones.json"
@@ -310,25 +315,37 @@ def pagina_internacional(paises):
     return documento("¿Te perdiste?", "Delegaciones internacionales", idiomas, bloques, False, CSS + CSS_INTL, volver, JS_INTL)
 
 
-def portada_internacional():
-    """La portada (index.html) sin el conteo, con "¿Te perdiste?" en lugar de "Grupos nacionales" y en tres idiomas."""
-    pag = (RAIZ / "index.html").read_text(encoding="utf-8")
+def copia_portada(titulo, css, selector, enlace, boton_titulo, boton_nota):
+    """La portada (index.html) sin indexar, sin el conteo y con otro botón en lugar de "Grupos nacionales".
+    Devuelve también la función para seguir cambiándola: se detiene si index.html ya no es como se espera."""
+    pag = [(RAIZ / "index.html").read_text(encoding="utf-8")]
 
     def cambia(patron, nuevo):
-        nonlocal pag
-        pag, n = re.subn(patron, lambda m: nuevo, pag, flags=re.S)
+        pag[0], n = re.subn(patron, lambda m: nuevo, pag[0], flags=re.S)
         if n != 1:
             sys.exit(f"index.html cambió y no encuentro (o está repetido): {patron}")
 
-    cambia(r'<title>.*?</title>', '<title>Delegaciones internacionales · Festival del Almojábano</title>\n'
-                                  '<meta name="robots" content="noindex, nofollow, noarchive">')
-    cambia(r'  /\* Cuenta regresiva \*/.*?(?=  /\* Etiqueta tipo)', CSS_PORTADA)
-    cambia(r'  <div class="count" id="count".*?</div>\n  </div>\n\n', f'  {selector_idiomas(["es", "cs", "en"])}\n\n')
+    cambia(r'<title>.*?</title>', f'<title>{titulo} · Festival del Almojábano</title>\n{programa.OCULTA}')
+    cambia(r'  /\* Cuenta regresiva \*/.*?(?=  /\* Etiqueta tipo)', css)
+    cambia(r'  <div class="count" id="count".*?</div>\n  </div>\n\n', selector)
     cambia(r'<script>\s*// Cuenta regresiva.*?</script>\n', '')
-    cambia(r'href="https://www\.festivaldelalmojabano\.com/grupos-nacionales"', 'href="perdidos/"')
-    cambia(r'<strong>Grupos nacionales</strong><span>.*?</span>',
-           f'<strong>{PORTADA["perdido"][0]}</strong><span>{PORTADA["perdido_nota"][0]}</span>')
+    cambia(r'href="https://www\.festivaldelalmojabano\.com/grupos-nacionales"', f'href="{enlace}"')
+    cambia(r'<strong>Grupos nacionales</strong><span>.*?</span>', f'<strong>{boton_titulo}</strong><span>{boton_nota}</span>')
+    return pag, cambia
 
+
+def portada_voluntarios():
+    """Programa, cronograma de suéteres y fotos, en español."""
+    pag, cambia = copia_portada("Voluntarios", "", "", "sueteres/", "Cronograma de suéteres", "El suéter que toca cada día")
+    cambia(r'Enlaces (?=<b>)', 'Voluntarios ')
+    cambia(r'Del miércoles 20 al domingo 24 de enero', 'Del jueves 14 al domingo 24 de enero')
+    return pag[0]
+
+
+def portada_internacional():
+    """Con "¿Te perdiste?" y en tres idiomas."""
+    pag, cambia = copia_portada("Delegaciones internacionales", CSS_PORTADA, f'  {selector_idiomas(["es", "cs", "en"])}\n\n',
+                                "perdidos/", PORTADA["perdido"][0], PORTADA["perdido_nota"][0])
     cambia(r'Enlaces (?=<b>)', '<span>Enlaces</span> ')
     cambia(r'Web oficial: (?=<a )', '<span>Web oficial:</span> ')
     for clave, (es, _, _) in PORTADA.items():
@@ -337,7 +354,7 @@ def portada_internacional():
         cambia(rf'data-aviso="{re.escape(es)}"', f'data-t-aviso="{clave}" data-aviso="{es}"')
     textos = {l: {k: v[n] for k, v in {**PORTADA, **AVISOS_PORTADA}.items()} for n, l in ((1, "cs"), (2, "en"))}
     cambia(r'</body>', f'<script>window.TEXTOS={json.dumps(textos, ensure_ascii=False)};{JS_INTL}</script>\n</body>')
-    return pag
+    return pag[0]
 
 
 def documento(titulo, etiqueta, idiomas, bloques, ejemplo, css=CSS, arriba="", js=JS):
@@ -432,10 +449,21 @@ def main():
     (carpeta / "programa").mkdir(exist_ok=True)
     (destino / "programa").mkdir(exist_ok=True)
     (destino / "programa" / "index.html").write_text(programa.pagina(IC_VOLVER)[0], encoding="utf-8")
-    prog, sin_traducir = programa.pagina(IC_VOLVER, selector_idiomas(["es", "cs", "en"]), JS_INTL)
+    prog, sin_traducir = programa.pagina(IC_VOLVER, selector_idiomas(["es", "cs", "en"]), JS_INTL, oculta=True, solo_informar=True, sellos=True)
     (carpeta / "programa" / "index.html").write_text(prog, encoding="utf-8")
     avisos += sin_traducir
+
+    carpeta = destino / "voluntarios"
+    (carpeta / "programa").mkdir(parents=True, exist_ok=True)
+    (carpeta / "sueteres").mkdir(exist_ok=True)
+    (carpeta / "index.html").write_text(portada_voluntarios(), encoding="utf-8")
+    (carpeta / "programa" / "index.html").write_text(programa.pagina(IC_VOLVER, oculta=True, sellos=True)[0], encoding="utf-8")
+    sueteres, sin_sueter = voluntarios.pagina_sueteres(IC_VOLVER)
+    (carpeta / "sueteres" / "index.html").write_text(sueteres, encoding="utf-8")
+    avisos += sin_sueter
+
     print(f"{'todos':10} {base}/internacionales/")
+    print(f"{'voluntarios':10} {base}/voluntarios/")
     print(f"{'programa':10} {base}/programa/")
     for p in datos["paises"]:
         for n, g in enumerate(p["guias"], 1):

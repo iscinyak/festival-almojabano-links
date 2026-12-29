@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cronograma de suéteres · Festival del Almojábano</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#ffb000">
+<link rel="icon" href="https://www.festivaldelalmojabano.com/web/image/327-110a257a/festival-favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Rubik+Spray+Paint&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#ffb000;--sun:#ffc21a;--orange:#f07a1a;--coral:#e8545e;--purple:#9e328a;--violet:#6d3fa0;--teal:#0f7f8f;--ink:#1d1020;--r:22px;
+--f-display:"Rubik Spray Paint","Arial Black",Impact,sans-serif;--f-text:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;--ease-out:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:92px}
+body{font:500 1.0625rem/1.45 var(--f-text);color:var(--ink);background:#23733b}
+.wrap{width:min(100% - 40px,1200px);margin-inline:auto}
+.f-h2{font:400 clamp(2.2rem,5.4vw,4.6rem)/.95 var(--f-display);text-transform:uppercase}
+.phero{position:relative;overflow:clip;padding:max(20px,env(safe-area-inset-top)) 0 clamp(72px,9vw,104px);background:linear-gradient(180deg,var(--gold) 0%,var(--sun) 50%,var(--orange) 100%)}
+.phero .wrap{position:relative;z-index:2}
+.phero h1{margin-top:clamp(88px,16vw,132px);text-align:center;font:400 clamp(2.2rem,10.4vw,7.6rem)/.9 var(--f-display);text-transform:uppercase}
+.phero .f-lead{margin:24px auto 0;max-width:46ch;text-align:center;font-size:clamp(1.15rem,1.6vw,1.35rem);font-weight:600}
+.volver{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 12px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font:400 .85rem/1 var(--f-display);text-transform:uppercase}
+.volver svg{width:18px;height:18px}
+.langs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:24px}
+.langs button{border:0;border-radius:999px;padding:10px 18px;min-height:44px;background:rgba(255,255,255,.6);color:var(--ink);font:400 .85rem/1 var(--f-display);text-transform:uppercase;cursor:pointer}
+.langs button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.volver:focus-visible,.langs button:focus-visible,.pie a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.sticker{position:absolute;z-index:1;width:min(var(--w),22vw);pointer-events:none;filter:drop-shadow(0 10px 14px rgba(29,16,32,.25));rotate:var(--rot,0deg);animation:float var(--t,7s) ease-in-out infinite;animation-delay:var(--d,0s)}
+.sticker img{display:block;width:100%;height:auto}
+@keyframes float{50%{transform:translateY(-10px)}}
+.dias{position:relative;overflow:clip;color:#fff;padding-block:24px max(32px,env(safe-area-inset-bottom));background:linear-gradient(180deg,var(--orange) 0%,var(--coral) 20%,var(--purple) 40%,var(--violet) 56%,#0d86ab 74%,var(--teal) 86%,#23733b 100%)}
+.barra{position:sticky;top:calc(10px + env(safe-area-inset-top,0px));z-index:40;width:fit-content;max-width:calc(100% - 32px);margin:0 auto clamp(28px,4vw,48px);display:flex;gap:4px;padding:6px;border-radius:999px;background:var(--ink);box-shadow:0 14px 28px -12px rgba(29,16,32,.6);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+.barra::-webkit-scrollbar{display:none}
+.barra a{flex:0 0 58px;display:grid;justify-items:center;align-content:center;min-height:48px;border-radius:999px;color:#fff;text-decoration:none;font:700 .8rem/1.1 var(--f-text);transition:background-color .2s var(--ease-out),color .2s var(--ease-out)}
+.barra a:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.barra b{font:400 1.15rem/1 var(--f-display)}
+.barra a[aria-current]{background:var(--gold);color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.barra a:not([aria-current]):hover{background:rgba(255,255,255,.16)}}
+.boleto{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);position:relative;z-index:2;color:var(--ink)}
+.boleto + .boleto{margin-top:clamp(20px,2.6vw,32px)}
+.talon,.lista{--m:14px;border-radius:var(--r)}
+.talon{background:var(--ink);color:#fff;padding:clamp(24px,3vw,36px);display:grid;align-content:center;gap:14px;
+-webkit-mask:radial-gradient(var(--m) at 100% 0,#0000 96%,#000) 0 0/100% 51% no-repeat,radial-gradient(var(--m) at 100% 100%,#0000 96%,#000) 0 100%/100% 51% no-repeat;
+mask:radial-gradient(var(--m) at 100% 0,#0000 96%,#000) 0 0/100% 51% no-repeat,radial-gradient(var(--m) at 100% 100%,#0000 96%,#000) 0 100%/100% 51% no-repeat}
+.talon h3{display:grid;gap:10px;font:800 1.35rem/1 var(--f-text)}
+.talon .n{font:400 clamp(5rem,9vw,7.6rem)/.8 var(--f-display);color:var(--gold)}
+.talon p{font-weight:600;line-height:1.35;text-wrap:balance}
+.talon .hoy{justify-self:start;background:var(--gold);color:var(--ink);border-radius:999px;padding:7px 14px;font:400 .85rem/1 var(--f-display);text-transform:uppercase}
+.lista{list-style:none;background:#fff;padding:clamp(10px,1.6vw,20px) clamp(20px,3vw,40px);display:grid;align-content:center;border-left:3px dashed #d9c6de;
+-webkit-mask:radial-gradient(var(--m) at 0 0,#0000 96%,#000) 0 0/100% 51% no-repeat,radial-gradient(var(--m) at 0 100%,#0000 96%,#000) 0 100%/100% 51% no-repeat;
+mask:radial-gradient(var(--m) at 0 0,#0000 96%,#000) 0 0/100% 51% no-repeat,radial-gradient(var(--m) at 0 100%,#0000 96%,#000) 0 100%/100% 51% no-repeat}
+.lista li{display:grid;grid-template-columns:7.4rem minmax(0,1fr) auto;gap:4px 20px;align-items:center;padding-block:16px;min-height:80px}
+.lista li + li{border-top:1px solid #eadfec}
+.lista time{font:400 1.3rem/1 var(--f-display);color:var(--purple);white-space:nowrap}
+.lista h4{font:800 1.2rem/1.25 var(--f-text)}
+.lista p{font-size:1rem;line-height:1.4;color:#5a4860}
+.etiqueta{display:inline-flex;align-items:center;vertical-align:.12em;margin-left:6px;color:#fff;border-radius:999px;padding:5px 11px;font:400 .8rem/1 var(--f-display);text-transform:uppercase;white-space:nowrap}
+.gratis{background:#23733b}
+.privado{background:var(--ink);color:var(--gold)}
+.tramo{position:relative;z-index:2;text-align:center;margin:0 0 clamp(20px,2.6vw,32px)}
+.tramo-antes{color:var(--ink)}
+.boleto + .tramo{margin-top:clamp(56px,7vw,96px)}
+.ver-bases{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;box-shadow:inset 0 0 0 2px var(--purple);color:var(--purple);font-weight:800;font-size:.95rem;text-decoration:none;white-space:nowrap;transition:background-color .2s var(--ease-out),color .2s var(--ease-out)}
+.ver-bases:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){.ver-bases:hover{background:var(--purple);color:#fff}}
+.nota{margin-top:28px;text-align:center;font-weight:600}
+.pie{margin-top:28px;text-align:center;font-size:.82rem;font-weight:600}
+.pie a{color:inherit;font-weight:800;text-underline-offset:3px}
+@media (max-width:820px){
+.boleto{grid-template-columns:1fr}
+.talon{padding:24px 22px;grid-template-columns:auto 1fr;align-items:center;gap:6px 18px;
+-webkit-mask:radial-gradient(var(--m) at 0 100%,#0000 96%,#000) 0 0/51% 100% no-repeat,radial-gradient(var(--m) at 100% 100%,#0000 96%,#000) 100% 0/51% 100% no-repeat;
+mask:radial-gradient(var(--m) at 0 100%,#0000 96%,#000) 0 0/51% 100% no-repeat,radial-gradient(var(--m) at 100% 100%,#0000 96%,#000) 100% 0/51% 100% no-repeat}
+.talon h3{display:contents}
+.talon .n{font-size:4.4rem;grid-row:1/span 3}
+.talon .dia,.talon p,.talon .hoy{grid-column:2}
+.lista{border-left:0;border-top:3px dashed #d9c6de;padding:8px 22px;
+-webkit-mask:radial-gradient(var(--m) at 0 0,#0000 96%,#000) 0 0/51% 100% no-repeat,radial-gradient(var(--m) at 100% 0,#0000 96%,#000) 100% 0/51% 100% no-repeat;
+mask:radial-gradient(var(--m) at 0 0,#0000 96%,#000) 0 0/51% 100% no-repeat,radial-gradient(var(--m) at 100% 0,#0000 96%,#000) 100% 0/51% 100% no-repeat}
+}
+@media (max-width:620px){
+.lista li{grid-template-columns:1fr;gap:6px;padding-block:18px;min-height:0}
+.ver-bases{justify-self:start;margin-top:6px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sticker{animation:none}.barra a,.ver-bases{transition:none}}
+
+.grupo + .grupo{margin-top:clamp(48px,6vw,80px)}
+.sueteres{position:relative;z-index:2;list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:14px 20px;color:var(--ink)}
+.sueteres li{display:grid;grid-template-columns:116px minmax(0,1fr);min-height:124px;border-radius:var(--r)}
+.fecha,.prenda{--m:10px;border-radius:var(--r)}
+.fecha{display:grid;justify-items:center;align-content:center;gap:8px;padding:14px 6px;background:var(--ink);color:#fff;font:800 1rem/1 var(--f-text);
+-webkit-mask:radial-gradient(var(--m) at 100% 0,#0000 96%,#000) 0 0/100% 51% no-repeat,radial-gradient(var(--m) at 100% 100%,#0000 96%,#000) 0 100%/100% 51% no-repeat;
+mask:radial-gradient(var(--m) at 100% 0,#0000 96%,#000) 0 0/100% 51% no-repeat,radial-gradient(var(--m) at 100% 100%,#0000 96%,#000) 0 100%/100% 51% no-repeat}
+.fecha b{font:400 3.4rem/.8 var(--f-display);color:var(--gold)}
+.fecha .hoy{padding:5px 11px;border-radius:999px;background:var(--gold);color:var(--ink);font:400 .8rem/1 var(--f-display);text-transform:uppercase}
+.prenda{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:center;gap:16px;padding:14px 18px;background:#fff;border-left:3px dashed #d9c6de;
+-webkit-mask:radial-gradient(var(--m) at 0 0,#0000 96%,#000) 0 0/100% 51% no-repeat,radial-gradient(var(--m) at 0 100%,#0000 96%,#000) 0 100%/100% 51% no-repeat;
+mask:radial-gradient(var(--m) at 0 0,#0000 96%,#000) 0 0/100% 51% no-repeat,radial-gradient(var(--m) at 0 100%,#0000 96%,#000) 0 100%/100% 51% no-repeat}
+.prenda svg{display:block;width:84px;height:auto}
+.prenda h3{font:800 1.3rem/1.15 var(--f-text)}
+.prenda p{margin-top:4px;font-size:.95rem;line-height:1.3;color:#5a4860}
+.falta h3{color:#5a4860}
+@media (max-width:480px){.sueteres li{grid-template-columns:96px minmax(0,1fr);min-height:112px}.fecha{font-size:.92rem}.fecha b{font-size:2.9rem}
+.prenda{grid-template-columns:62px minmax(0,1fr);gap:12px;padding:12px 14px}.prenda svg{width:62px}.prenda h3{font-size:1.15rem}.prenda p{font-size:.88rem}}
+</style>
+</head>
+<body>
+<main>
+<section class="phero">
+<figure class="sticker" style="--w:180px;left:4%;top:78px;--rot:-5deg" aria-hidden="true"><img src="https://www.festivaldelalmojabano.com/web/image/497-588fb578/festival-stickers-sombrero.webp" alt=""></figure>
+<figure class="sticker" style="--w:100px;right:6%;top:24px;--d:-3s" aria-hidden="true"><img src="https://www.festivaldelalmojabano.com/web/image/496-ae5fb9dc/festival-stickers-flor.webp" alt=""></figure>
+<figure class="sticker" style="--w:170px;right:4%;bottom:10px" aria-hidden="true"><img src="https://www.festivaldelalmojabano.com/web/image/495-1eeb9d99/festival-stickers-colibri.webp" alt=""></figure>
+<figure class="sticker" style="--w:36px;left:12%;bottom:16px;--t:4s" aria-hidden="true"><img src="https://www.festivaldelalmojabano.com/web/image/339-920d8f9a/festival-stickers-destello.svg" alt=""></figure>
+<div class="wrap">
+<a class="volver" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Volver</span></a>
+<h1>Suéteres</h1>
+<p class="f-lead">El suéter que nos toca a los voluntarios cada día, del 14 al 24 de enero.</p>
+
+</div>
+</section>
+<div class="dias">
+<div class="wrap">
+<section class="grupo">
+<h2 class="f-h2 tramo tramo-antes">Antes del festival</h2>
+<ol class="sueteres">
+<li data-fecha="2027-01-14"><div class="fecha"><b>14</b><span>Jueves</span></div><div class="prenda falta"><svg viewBox="0 0 100 92" aria-hidden="true"><path d="M36 7 13 18 4 42l17 7 5-9v45h48V40l5 9 17-7-9-24L64 7c-4 9-24 9-28 0Z" fill="#f6f0f7" stroke="#8b7591" stroke-width="3" stroke-dasharray="7 6" stroke-linejoin="round"/><text x="50" y="66" text-anchor="middle" font-size="36" font-weight="800" fill="#8b7591">?</text></svg><div><h3>Por confirmar</h3><p>Bienvenida a las delegaciones</p></div></div></li>
+<li data-fecha="2027-01-15"><div class="fecha"><b>15</b><span>Viernes</span></div><div class="prenda falta"><svg viewBox="0 0 100 92" aria-hidden="true"><path d="M36 7 13 18 4 42l17 7 5-9v45h48V40l5 9 17-7-9-24L64 7c-4 9-24 9-28 0Z" fill="#f6f0f7" stroke="#8b7591" stroke-width="3" stroke-dasharray="7 6" stroke-linejoin="round"/><text x="50" y="66" text-anchor="middle" font-size="36" font-weight="800" fill="#8b7591">?</text></svg><div><h3>Por confirmar</h3><p>Rueda de prensa y Almojábano en tu ciudad</p></div></div></li>
+<li data-fecha="2027-01-16"><div class="fecha"><b>16</b><span>Sábado</span></div><div class="prenda falta"><svg viewBox="0 0 100 92" aria-hidden="true"><path d="M36 7 13 18 4 42l17 7 5-9v45h48V40l5 9 17-7-9-24L64 7c-4 9-24 9-28 0Z" fill="#f6f0f7" stroke="#8b7591" stroke-width="3" stroke-dasharray="7 6" stroke-linejoin="round"/><text x="50" y="66" text-anchor="middle" font-size="36" font-weight="800" fill="#8b7591">?</text></svg><div><h3>Por confirmar</h3><p>Día Familiar y Sabores y Tradiciones</p></div></div></li>
+<li data-fecha="2027-01-17"><div class="fecha"><b>17</b><span>Domingo</span></div><div class="prenda falta"><svg viewBox="0 0 100 92" aria-hidden="true"><path d="M36 7 13 18 4 42l17 7 5-9v45h48V40l5 9 17-7-9-24L64 7c-4 9-24 9-28 0Z" fill="#f6f0f7" stroke="#8b7591" stroke-width="3" stroke-dasharray="7 6" stroke-linejoin="round"/><text x="50" y="66" text-anchor="middle" font-size="36" font-weight="800" fill="#8b7591">?</text></svg><div><h3>Por confirmar</h3><p>Misa por la paz y foto oficial</p></div></div></li>
+<li data-fecha="2027-01-18"><div class="fecha"><b>18</b><span>Lunes</span></div><div class="prenda falta"><svg viewBox="0 0 100 92" aria-hidden="true"><path d="M36 7 13 18 4 42l17 7 5-9v45h48V40l5 9 17-7-9-24L64 7c-4 9-24 9-28 0Z" fill="#f6f0f7" stroke="#8b7591" stroke-width="3" stroke-dasharray="7 6" stroke-linejoin="round"/><text x="50" y="66" text-anchor="middle" font-size="36" font-weight="800" fill="#8b7591">?</text></svg><div><h3>Por confirmar</h3><p>Siembra de árbol y Almojábano en tu ciudad</p></div></div></li>
+<li data-fecha="2027-01-19"><div class="fecha"><b>19</b><span>Martes</span></div><div class="prenda falta"><svg viewBox="0 0 100 92" aria-hidden="true"><path d="M36 7 13 18 4 42l17 7 5-9v45h48V40l5 9 17-7-9-24L64 7c-4 9-24 9-28 0Z" fill="#f6f0f7" stroke="#8b7591" stroke-width="3" stroke-dasharray="7 6" stroke-linejoin="round"/><text x="50" y="66" text-anchor="middle" font-size="36" font-weight="800" fill="#8b7591">?</text></svg><div><h3>Por confirmar</h3><p>Almojábano Kids, taller y ensayos</p></div></div></li>
+</ol>
+</section>
+<section class="grupo">
+<h2 class="f-h2 tramo">El festival</h2>
+<ol class="sueteres">
+<li data-fecha="2027-01-20"><div class="fecha"><b>20</b><span>Miércoles</span></div><div class="prenda falta"><svg viewBox="0 0 100 92" aria-hidden="true"><path d="M36 7 13 18 4 42l17 7 5-9v45h48V40l5 9 17-7-9-24L64 7c-4 9-24 9-28 0Z" fill="#f6f0f7" stroke="#8b7591" stroke-width="3" stroke-dasharray="7 6" stroke-linejoin="round"/><text x="50" y="66" text-anchor="middle" font-size="36" font-weight="800" fill="#8b7591">?</text></svg><div><h3>Por confirmar</h3><p>Inauguración y presentaciones folklóricas</p></div></div></li>
+<li data-fecha="2027-01-21"><div class="fecha"><b>21</b><span>Jueves</span></div><div class="prenda falta"><svg viewBox="0 0 100 92" aria-hidden="true"><path d="M36 7 13 18 4 42l17 7 5-9v45h48V40l5 9 17-7-9-24L64 7c-4 9-24 9-28 0Z" fill="#f6f0f7" stroke="#8b7591" stroke-width="3" stroke-dasharray="7 6" stroke-linejoin="round"/><text x="50" y="66" text-anchor="middle" font-size="36" font-weight="800" fill="#8b7591">?</text></svg><div><h3>Por confirmar</h3><p>Concursos y presentación de grupos de Chiriquí</p></div></div></li>
+<li data-fecha="2027-01-22"><div class="fecha"><b>22</b><span>Viernes</span></div><div class="prenda falta"><svg viewBox="0 0 100 92" aria-hidden="true"><path d="M36 7 13 18 4 42l17 7 5-9v45h48V40l5 9 17-7-9-24L64 7c-4 9-24 9-28 0Z" fill="#f6f0f7" stroke="#8b7591" stroke-width="3" stroke-dasharray="7 6" stroke-linejoin="round"/><text x="50" y="66" text-anchor="middle" font-size="36" font-weight="800" fill="#8b7591">?</text></svg><div><h3>Por confirmar</h3><p>Concursos y presentaciones folklóricas</p></div></div></li>
+<li data-fecha="2027-01-23"><div class="fecha"><b>23</b><span>Sábado</span></div><div class="prenda falta"><svg viewBox="0 0 100 92" aria-hidden="true"><path d="M36 7 13 18 4 42l17 7 5-9v45h48V40l5 9 17-7-9-24L64 7c-4 9-24 9-28 0Z" fill="#f6f0f7" stroke="#8b7591" stroke-width="3" stroke-dasharray="7 6" stroke-linejoin="round"/><text x="50" y="66" text-anchor="middle" font-size="36" font-weight="800" fill="#8b7591">?</text></svg><div><h3>Por confirmar</h3><p>Concurso de pollera y grupos nacionales</p></div></div></li>
+<li data-fecha="2027-01-24"><div class="fecha"><b>24</b><span>Domingo</span></div><div class="prenda falta"><svg viewBox="0 0 100 92" aria-hidden="true"><path d="M36 7 13 18 4 42l17 7 5-9v45h48V40l5 9 17-7-9-24L64 7c-4 9-24 9-28 0Z" fill="#f6f0f7" stroke="#8b7591" stroke-width="3" stroke-dasharray="7 6" stroke-linejoin="round"/><text x="50" y="66" text-anchor="middle" font-size="36" font-weight="800" fill="#8b7591">?</text></svg><div><h3>Por confirmar</h3><p>Desfile de carretas y clausura</p></div></div></li>
+</ol>
+</section>
+</div>
+</div>
+</main>
+<script>
+(function(){var hoy=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Panama'}).format(new Date()),f=document.querySelector('[data-fecha="'+hoy+'"] .fecha');
+if(f){var s=document.createElement('span');s.className='hoy';s.textContent='Hoy';f.appendChild(s)}})();
+</script>
+</body>
+</html>
