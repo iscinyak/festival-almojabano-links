@@ -191,9 +191,8 @@ PORTADA = {
     "entendido": ("Entendido", "Rozumím", "Got it"),
     "web": ("Web oficial:", "Oficiální web:", "Official website:"),
 }
-AVISOS_PORTADA = {
-    "aviso_fotos": ("Las fotos del festival estarán disponibles muy pronto.", "Fotky z festivalu budou k dispozici již brzy.", "The festival photos will be available very soon."),
-}
+# Textos de los botones que todavía muestran "Próximamente" (ninguno por ahora)
+AVISOS_PORTADA = {}
 CSS_PORTADA = """  /* Selector de idioma */
   .langs { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; position: relative; z-index: 2; }
   .langs button {
